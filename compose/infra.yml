@@ -62,11 +62,12 @@ services:
         condition: service_healthy
     environment:
       KAFKA_TOPIC: ${KAFKA_TOPIC:-test.events}
+      KAFKA_AUTH_TOPIC: ${KAFKA_AUTH_TOPIC:-auth.user-events}
       KAFKA_DLQ_TOPIC: ${KAFKA_DLQ_TOPIC:-test.events.dlq}
     entrypoint: ["/bin/bash", "-ec"]
     command:
       - |
-        for topic in "$$KAFKA_TOPIC" "$$KAFKA_DLQ_TOPIC"; do
+        for topic in "$$KAFKA_TOPIC" "$$KAFKA_DLQ_TOPIC" "$$KAFKA_AUTH_TOPIC"; do
           /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic "$$topic" --partitions 3 --replication-factor 1 --config retention.ms=604800000
         done
     networks:

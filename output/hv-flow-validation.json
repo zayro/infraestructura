@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-22T07:01:17.639Z",
+  "gateway": "http://localhost:8000",
+  "scope": "HTTP real via Traefik, Fastify y PostgreSQL; helper frontend ejecutado con storage y navegacion simulados. Sin navegador.",
+  "checks": [
+    {
+      "check": "Gateway sirve los builds reales de module-login y module-hv",
+      "status": "PASS"
+    },
+    {
+      "check": "Login HTTP real: clave incorrecta 401 y clave correcta 200 con JWT",
+      "status": "PASS"
+    },
+    {
+      "check": "Sesion y menu validan el JWT de enterprise",
+      "status": "PASS"
+    },
+    {
+      "check": "Helper real del login transfiere JWT e identidad a HV (almacenamiento y navegacion simulados)",
+      "status": "PASS"
+    },
+    {
+      "check": "Gateway rechaza consultas y escrituras sin JWT o con firma alterada",
+      "status": "PASS"
+    },
+    {
+      "check": "Primera hoja de vida: consulta vacia, validacion 400 y creacion 201",
+      "status": "PASS"
+    },
+    {
+      "check": "Actualizacion 200, lectura posterior y PostgreSQL confirman un solo registro con JSON actualizado",
+      "status": "PASS"
+    },
+    {
+      "check": "Cuenta y registro temporales eliminados al terminar",
+      "status": "PASS"
+    }
+  ]
+}

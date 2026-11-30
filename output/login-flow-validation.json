@@ -1,0 +1,122 @@
+{
+  "at": "2026-11-22T05:42:11.915Z",
+  "complete": false,
+  "scope": "Login HTTP real y PostgreSQL real; transferencia simulada; middlewares candidatos locales. Sin prueba de navegador ni operaciones de negocio.",
+  "checks": [
+    {
+      "check": "Login HTTP con PostgreSQL real",
+      "status": "PASS",
+      "detail": "Cuenta temporal sin permisos; POST /login devuelve 200 y JWT. Servidor de autenticacion aislado de Kafka/Redis."
+    },
+    {
+      "check": "HTTP /me",
+      "status": "PASS",
+      "detail": "JWT real aceptado (200); token invalido rechazado (401)."
+    },
+    {
+      "check": "HTTP /menu",
+      "status": "PASS",
+      "detail": "JWT real aceptado (200); token invalido rechazado (401)."
+    },
+    {
+      "check": "Transferencia de sesion hv",
+      "status": "PASS",
+      "detail": "Helper real guarda JWT en conf_hv y selecciona /web/frontHv/; navegador simulado."
+    },
+    {
+      "check": "Identidad de negocio hv",
+      "status": "FAIL",
+      "detail": "La respuesta enterprise no aporta identificacion, campo que HV necesita para cargar sus registros."
+    },
+    {
+      "check": "Transferencia de sesion firma",
+      "status": "PASS",
+      "detail": "Helper real guarda JWT en conf y selecciona /web/frontfirma/; navegador simulado."
+    },
+    {
+      "check": "Identidad de negocio firma",
+      "status": "BLOCKED",
+      "detail": "Firma utiliza username como identificacion; falta confirmar su correspondencia con la persona de negocio en enterprise."
+    },
+    {
+      "check": "JWT en plugin del backend HV candidato",
+      "status": "FAIL",
+      "detail": "Middleware real de D:\\GitHub\\api_nodejs_fastify: token enterprise 401; token invalido 401."
+    },
+    {
+      "check": "Proteccion de records en backend HV candidato",
+      "status": "FAIL",
+      "detail": "Registro de rutas reproducido desde index.mjs; consulta de identificacion inexistente sin token devuelve 200."
+    },
+    {
+      "check": "Secretos configurados HV y enterprise",
+      "status": "FAIL",
+      "detail": "Comparacion local de claves; no se muestran valores ni se modifican configuraciones."
+    },
+    {
+      "check": "Compatibilidad HV con secreto alineado en memoria",
+      "status": "PASS",
+      "detail": "El mismo middleware acepta el JWT (200) al usar la clave enterprise; no implica configuracion aplicada ni autorizacion de operaciones de negocio."
+    },
+    {
+      "check": "JWT en middleware de firma candidato",
+      "status": "FAIL",
+      "detail": "Middleware PHP real de D:\\GitHub\\Backend-GenteUtil-Firma\\BackEnd-GenteUtil: estado 400, tipo ninguno. No se ejecutan operaciones de firma."
+    },
+    {
+      "check": "Secretos configurados firma y enterprise",
+      "status": "FAIL",
+      "detail": "Comparacion local de claves; no se muestran valores ni se modifican configuraciones."
+    },
+    {
+      "check": "Compatibilidad firma con secreto alineado en memoria",
+      "status": "FAIL",
+      "detail": "Mismo middleware con clave enterprise: 400; diagnostico key_argument_incompatible. No implica configuracion aplicada ni operacion de firma."
+    },
+    {
+      "check": "Libreria PHP con API Key y secreto enterprise",
+      "status": "PASS",
+      "detail": "Diagnostico aislado con JWT::decode(token, new Key(secret, HS256)); no se modifica el middleware real."
+    },
+    {
+      "check": "Pantalla HV",
+      "status": "PASS",
+      "detail": "services/microFrontend/module-hv existe."
+    },
+    {
+      "check": "Pantalla firma",
+      "status": "PASS",
+      "detail": "services/microFrontend/module-firma existe."
+    },
+    {
+      "check": "Lockfile login requerido por Docker",
+      "status": "PASS",
+      "detail": "services/microFrontend/module-login/pnpm-lock.yaml existe."
+    },
+    {
+      "check": "Gateway /web/login/",
+      "status": "BLOCKED",
+      "detail": "Gateway local en puerto 8000 no disponible."
+    },
+    {
+      "check": "Gateway /web/frontHv/",
+      "status": "BLOCKED",
+      "detail": "Gateway local en puerto 8000 no disponible."
+    },
+    {
+      "check": "Gateway /web/frontfirma/",
+      "status": "BLOCKED",
+      "detail": "Gateway local en puerto 8000 no disponible."
+    },
+    {
+      "check": "Gateway /web/hv/api/records/buscar/validation-not-a-real-person",
+      "status": "BLOCKED",
+      "detail": "Gateway local en puerto 8000 no disponible."
+    },
+    {
+      "check": "Limpieza de cuenta temporal",
+      "status": "PASS",
+      "detail": "Usuario y validacion eliminados."
+    }
+  ]
+}

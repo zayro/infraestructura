@@ -1,0 +1,6 @@
+# pgdata conserva el PostgreSQL enterprise existente en 5432.
+# El PostgreSQL auxiliar de la plataforma usa 5433 durante la prueba local.
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:5433:5432"

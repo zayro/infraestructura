@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "HTTP 400 con mensaje para datos invalidos",
+    "HTTP 201 y mensaje de creacion del endpoint",
+    "Usuario persistido una sola vez con hash bcrypt",
+    "HTTP 409 con mensaje para usuario duplicado",
+    "Cuenta nueva sin acceso hasta habilitacion administrativa",
+    "Evento recibido realmente desde Kafka y marcado como publicado",
+    "Cuenta y outbox de prueba eliminados de PostgreSQL"
+  ],
+  "topic": "auth.user-events",
+  "note": "El evento sintetico sin datos personales permanece en Kafka hasta su retencion normal."
+}
