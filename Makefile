@@ -13,7 +13,7 @@ ps:
 	docker compose ps
 
 logs:
-	docker compose logs -f traefik test-fastapi-service test-fastify-service otel-collector
+	docker compose logs -f traefik test-fastapi-service app-fastify-service otel-collector
 
 traefik-logs:
 	docker compose logs -f traefik

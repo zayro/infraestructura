@@ -42,7 +42,7 @@ services:
         condition: service_healthy
       test-fastapi-service:
         condition: service_healthy
-      test-fastify-service:
+      app-fastify-service:
         condition: service_healthy
       cadvisor:
         condition: service_started

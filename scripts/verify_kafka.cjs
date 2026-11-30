@@ -61,7 +61,7 @@ async function main() {
   });
   let traceId;
   await eventually('logs de consumo correlacionados en Loki', async () => {
-    const query = `{service_name="test-fastify-service"} |= "${published.event_id}"`;
+    const query = `{service_name="app-fastify-service"} |= "${published.event_id}"`;
     const response = await json(`${loki}/loki/api/v1/query_range?query=${encodeURIComponent(query)}&since=10m&limit=20`);
     const lines = response.data.result.flatMap(series => series.values.map(([, line]) => line));
     const record = lines.map(line => { try { return JSON.parse(line); } catch { return {}; } }).find(record => record.event === 'event_consumed' && record.trace_id);

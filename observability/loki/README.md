@@ -46,7 +46,7 @@ Para comprobar Loki, consulta `http://localhost:3100/ready`. En Grafana, abre
 por ejemplo:
 
 ```logql
-{service_name="test-fastify-service"}
+{service_name="app-fastify-service"}
 ```
 
 Si no aparecen resultados, verifica que el Collector esté recibiendo logs y
