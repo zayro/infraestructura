@@ -76,13 +76,13 @@
                 ]
               }
             }
-          ],
+          ],|
           "request": {
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
             "url": { "raw": "{{base_url}}/api/test/public", "host": ["{{base_url}}"], "path": ["api", "test", "public"] },
-            "description": "Demuestra acceso público sin token JWT a través del router app-test-fastapi-public de Traefik."
+            "description": "Demuestra acceso público sin token JWT a través del router app-fastapi-public de Traefik."
           }
         },
         {
@@ -107,7 +107,7 @@
             "method": "GET",
             "header": [],
             "url": { "raw": "{{base_url}}/api/node/public", "host": ["{{base_url}}"], "path": ["api", "node", "public"] },
-            "description": "Demuestra acceso público sin token JWT a través del router app-test-fastify-public de Traefik."
+            "description": "Demuestra acceso público sin token JWT a través del router app-fastify-public de Traefik."
           }
         },
         {
