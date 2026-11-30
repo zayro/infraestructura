@@ -4,6 +4,7 @@ Entorno autocontenido de desarrollo para validar un API Gateway, dos microservic
 
 - Traefik como punto unico de entrada.
 - Servicios de prueba en FastAPI y Fastify.
+- Microfrontend Vue servido por Nginx a traves de Traefik.
 - PostgreSQL, Redis y Kafka.
 - OpenTelemetry Collector, Prometheus, Loki, Tempo y Grafana.
 - JWT y RBAC validados directamente en Traefik.
@@ -19,7 +20,8 @@ Cliente
   v
 Traefik (JWT/RBAC, rate limit, concurrencia, headers)
   |-- /api/test --> test-fastapi-service :8083
-  `-- /api/node --> test-fastify-service :8084
+  |-- /api/node --> app-fastify-service :8084
+  `-- /web/*    --> microfrontend :80
 
 FastAPI -- eventos Kafka --> Kafka --> Fastify --> PostgreSQL
    |                         |
@@ -38,10 +40,11 @@ Todos los contenedores comparten la red Docker `app-observability-net`. Los micr
 |---|---|---|
 | `traefik` | Gateway HTTP, enrutado, JWT/RBAC, rate limit y headers | `:8000`, dashboard `:8088` |
 | `test-fastapi-service` | API Python/FastAPI y publicador Kafka | Interna, `:8083` |
-| `test-fastify-service` | API Node/Fastify y consumidor Kafka | Interna, `:8084` |
+| `app-fastify-service` | API Node/Fastify y consumidor Kafka | Interna, `:8084` |
+| `microfrontend` | Aplicaciones web de login, HV y firma | Interna, `:80` |
 | `postgres` | Persistencia de items y eventos | `127.0.0.1:5432` |
 | `redis` | Cache-aside con TTL de 30 s | `127.0.0.1:6379` |
-| `kafka` | Topic retenido `test.events` | `127.0.0.1:29092` |
+| `kafka` | Mensajeria con topics configurables | `127.0.0.1:29092` |
 | `kafka-ui` | Interfaz Kafbat para topics, mensajes y grupos de consumidores | `127.0.0.1:8180` |
 | `otel-collector` | Recibe OTLP y reenvia senales | Interna |
 | `prometheus` | Metricas | `:9090` |
@@ -53,8 +56,11 @@ Los dos servicios exponen `/metrics`, `/health/live` y `/health/ready` dentro de
 ## Mensajeria Kafka
 
 Kafka 4.1.2 utiliza KRaft con un broker/controlador para desarrollo. No requiere ZooKeeper.
-Los topics `test.events` y `test.events.dlq` tienen tres particiones, replica unica y retencion de siete dias; `kafka-init` los crea antes de iniciar las aplicaciones.
+Los topics configurados tienen tres particiones, replica unica y retencion de siete dias; `kafka-init` los crea antes de iniciar las aplicaciones. Los valores de ejemplo son `test.events` y `test.events.dlq`.
 Los nombres se configuran con `KAFKA_TOPIC` y `KAFKA_DLQ_TOPIC`; el grupo con `KAFKA_CONSUMER_GROUP`.
+Para Compose, defina los topics en el `.env` de la raiz: sus valores prevalecen
+sobre los `.env` de los servicios incluidos y tambien los usa `kafka-init`.
+Cambiar de topic no traslada los mensajes del topic anterior.
 Los clientes de contenedores usan `kafka:9092`; los del host, `localhost:29092`.
 
 Kafka UI (Kafbat 1.5.0) se inicia como `app-kafka-ui` y se conecta al cluster `local`.
@@ -66,8 +72,8 @@ Para levantar solo la interfaz y sus dependencias: `docker compose up -d kafka-u
 Compose incluye los checkouts locales de ambos repositorios. Si no existen, prepararlos desde la raiz:
 
 ```powershell
-git clone https://github.com/zayro/api-telemetria-fastapi.git services/test-fastapi
-git clone https://github.com/zayro/api-telemetria-fastify.git services/test-fastify
+git clone https://github.com/zayro/api-telemetria-fastapi.git services/api-telemetria-fastapi
+git clone https://github.com/zayro/api-telemetria-fastify.git services/api-telemetria-fastify
 ```
 
 Ambos checkouts deben contener la migracion Kafka. Cada servicio conserva su propio repositorio Git: sus cambios se versionan alli, porque `/services/*` esta excluido del repositorio de infraestructura.
@@ -83,6 +89,7 @@ Las cabeceras W3C de OpenTelemetry conectan el span productor con el consumidor 
 
 ```powershell
 docker compose up -d --build
+# Sustituya el grupo por el valor configurado en KAFKA_CONSUMER_GROUP.
 docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group test-fastify-service
 ```
 
@@ -110,7 +117,7 @@ Es un despliegue local con PLAINTEXT y replica unica, sin alta disponibilidad. O
 | `compose/gateway.yml` | Traefik y sus middlewares compartidos |
 | `compose/observability.yml` | Collector, Prometheus, cAdvisor, Loki, Tempo y Grafana |
 | `traefik/dynamic/jwt-middlewares.yml` | Middlewares JWT/RBAC de Traefik |
-| `services/<servicio>/compose.yaml` | Contenedor, healthcheck y routers de cada servicio |
+| `services/<servicio>/compose.yaml` | Contenedor, healthcheck y routers de cada servicio y del microfrontend |
 
 Los dos microservicios se incluyen desde sus checkouts locales en `services/`. Deben actualizarse junto con la infraestructura para conservar el contrato Kafka.
 
@@ -118,18 +125,34 @@ Los dos microservicios se incluyen desde sus checkouts locales en `services/`. D
 
 - Docker Engine o Docker Desktop.
 - Docker Compose v2.
-- Puertos libres: 8000, 3000, 3100, 3200, 8088 y 9090.
+- Puertos libres: 3000, 3100, 3200, 5432, 6379, 8000, 8081, 8088,
+  9090, 29092 y el puerto de Kafka UI (8180 por defecto).
+- Git Bash en Windows para los scripts de backup y restauracion.
 
 ```bash
+# Solo al configurar el proyecto por primera vez; no sobrescriba un .env existente.
 cp .env.example .env
 docker compose up -d --build
 docker compose ps
 ```
 
+Edite el `.env` de la raiz antes de iniciar: configure `POSTGRES_USER`,
+`POSTGRES_PASSWORD`, `POSTGRES_DB`, los topics Kafka y las credenciales de
+Grafana. Compose solo aplica las variables de inicializacion de PostgreSQL
+cuando el volumen de datos esta vacio; cambiar el `.env` no modifica los
+usuarios ni contrasenas de una base existente. Con Make tambien puede usar
+`make up` y `make ps`.
+
+FastAPI puede iniciar sin una clave Gemini valida. La consulta de protocolos
+sin generar respuesta (`generate_answer: false`) sigue disponible; generar
+respuestas con Gemini y procesar imagenes o PDF escaneados requiere una clave
+valida. Los errores de Gemini se registran y no deben confundirse con un
+procesamiento exitoso.
+
 Logs principales:
 
 ```bash
-docker compose logs -f traefik test-fastapi-service test-fastify-service otel-collector
+docker compose logs -f traefik test-fastapi-service app-fastify-service otel-collector
 ```
 
 ## Autenticacion y RBAC
@@ -230,7 +253,7 @@ curl -i -X POST http://localhost:8000/api/test/events \
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/node/events
 ```
 
-FastAPI espera la confirmacion de Kafka al publicar en `test.events`. Fastify confirma el offset despues de guardar de forma idempotente en `node_events`; ante fallos de persistencia, el consumidor reintenta desde el ultimo offset confirmado. Los mensajes invalidos se conservan en `test.events.dlq`.
+FastAPI espera la confirmacion de Kafka al publicar en el topic `KAFKA_TOPIC`. Fastify confirma el offset despues de guardar de forma idempotente en `node_events`; ante fallos de persistencia, el consumidor reintenta desde el ultimo offset confirmado. Los mensajes invalidos se conservan en `KAFKA_DLQ_TOPIC`.
 
 ### Rate limit
 
@@ -302,7 +325,7 @@ histogram_quantile(0.95, sum by (le, service) (rate(app_http_request_duration_se
 ```
 
 ```logql
-{service_name="test-fastify-service"}
+{service_name="app-fastify-service"}
 ```
 
 ## Interfaces locales
@@ -310,6 +333,7 @@ histogram_quantile(0.95, sum by (le, service) (rate(app_http_request_duration_se
 | Componente | URL |
 |---|---|
 | API / Traefik | http://localhost:8000 |
+| Microfrontend login / HV / firma | http://localhost:8000/web/login/ / http://localhost:8000/web/frontHv/ / http://localhost:8000/web/frontfirma/ |
 | Dashboard de Traefik | http://localhost:8088/dashboard/ |
 | Grafana | http://localhost:3000 |
 | Kafka UI | http://localhost:8180 |
@@ -318,7 +342,94 @@ histogram_quantile(0.95, sum by (le, service) (rate(app_http_request_duration_se
 | Loki | http://localhost:3100/ready |
 | Tempo | http://localhost:3200/ready |
 
-Grafana usa inicialmente `admin` / `admin`; cambie estas credenciales en `.env` si el entorno se comparte.
+Grafana utiliza `GRAFANA_ADMIN_USER` y `GRAFANA_ADMIN_PASSWORD` del `.env`.
+Sus valores de ejemplo son solo para desarrollo. En un volumen Grafana ya
+inicializado, cambiar estas variables no restablece la contrasena existente.
+
+## Backup y restauracion de PostgreSQL
+
+Los scripts respaldan los esquemas `auth` y `hv`, no toda la base ni los
+volumenes de Kafka, Redis o observabilidad. Cada esquema se captura por
+separado; las dos copias no representan necesariamente el mismo instante.
+Los roles, extensiones y dependencias externas al esquema no se incluyen.
+Proteja los respaldos: pueden contener credenciales y datos personales, y
+no deben agregarse al repositorio.
+
+### Generar los respaldos
+
+Con Docker y Git Bash disponibles, desde PowerShell en la raiz del proyecto:
+
+```powershell
+cd D:\infraestructura
+$bash = "$env:LOCALAPPDATA\Programs\Git\bin\bash.exe"
+
+# Indique el contenedor, la base y el usuario de origen reales.
+$env:CONTAINER = "app-postgres"
+$env:DB_NAME = "BASE_ORIGEN"
+$env:DB_USER = "USUARIO_ORIGEN"
+
+& $bash .\postgres\script\backup-auth.sh
+& $bash .\postgres\script\backup-hv.sh
+```
+
+En Linux, desde Bash:
+
+```bash
+cd /ruta/a/infraestructura
+export CONTAINER=app-postgres
+export DB_NAME=BASE_ORIGEN
+export DB_USER=USUARIO_ORIGEN
+
+bash postgres/script/backup-auth.sh
+bash postgres/script/backup-hv.sh
+```
+
+Cada script solicita la contrasena si `PGPASSWORD` no esta definida y muestra
+la carpeta creada con `structure.sql` y `data.sql`. El directorio por defecto
+es `postgres/script`; puede definir `OUTPUT_DIR` para guardarlas en una
+ubicacion protegida fuera del repositorio. Los scripts usan por defecto el
+contenedor `app-postgres` y la base `enterprise`; el usuario es `postgres` para
+auth y `admin` para hv. No usan las variables del `.env` de Compose.
+`DB_HOST` y `DB_PORT` se interpretan desde el contenedor. Si usa `DB_SCHEMA`,
+este reemplaza el esquema predeterminado del script.
+Si Git esta instalado en otra ubicacion, ajuste la ruta de `$bash`.
+
+### Restaurar los respaldos
+
+Primero prepare una **base de destino existente**, los roles y extensiones
+necesarios y cualquier dependencia de otros esquemas. El esquema incluido en
+cada copia no debe existir en el destino. Revise las rutas y el destino antes
+de ejecutar; restaure solo copias confiables.
+
+```powershell
+# En la misma sesion PowerShell, ajuste el destino antes de restaurar.
+$env:CONTAINER = "app-postgres"
+$env:DB_NAME = "BASE_DESTINO"
+$env:DB_USER = "USUARIO_DESTINO"
+
+$auth = (Resolve-Path "D:\ruta\al\respaldo_auth").Path -replace '\\', '/'
+$hv = (Resolve-Path "D:\ruta\al\respaldo_hv").Path -replace '\\', '/'
+& $bash .\postgres\script\restore-auth.sh $auth
+& $bash .\postgres\script\restore-hv.sh $hv
+```
+
+En Linux, desde Bash en la raiz del proyecto:
+
+```bash
+export CONTAINER=app-postgres
+export DB_NAME=BASE_DESTINO
+export DB_USER=USUARIO_DESTINO
+
+bash postgres/script/restore-auth.sh "/ruta/al/respaldo_auth"
+bash postgres/script/restore-hv.sh "/ruta/al/respaldo_hv"
+```
+
+Si comienza una nueva sesion, vuelva a definir `$bash` como en el ejemplo de
+backup. Use las carpetas que imprimieron los scripts de respaldo. Cada
+restauracion carga estructura y datos en una transaccion independiente y
+valida las claves foraneas despues de cargar los datos: si falla, se revierten
+los cambios de ese esquema; no elimina esquemas existentes.
+El nombre restaurado es el incluido en la copia.
 
 ## Operacion
 
@@ -334,7 +445,7 @@ El script `postgres/init/script.sql` solo se ejecuta cuando se crea `postgres-da
 
 ## Alcance y limites
 
-- Es un entorno de appstracion y desarrollo, no una configuracion de produccion.
+- Es un entorno de demostracion y desarrollo, no una configuracion de produccion.
 - El dashboard de Traefik usa `api.insecure=true` y los secretos de `.env.example` son valores de desarrollo.
 - Antes de produccion se requieren TLS, gestion de secretos, control de acceso al dashboard, imagenes con versiones inmutables y alta disponibilidad.
 - Traefik monta el socket Docker como solo lectura para descubrir servicios; aun asi es una superficie sensible y debe revisarse en entornos compartidos.
