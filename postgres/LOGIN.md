@@ -26,6 +26,31 @@ la plataforma, ajustar el puerto publicado del servicio postgres de plataforma
 si ambos deben ejecutarse simultaneamente. No hace falta restaurar el backup
 si se apunta a la base enterprise existente.
 
+## Restaurar una copia de auth o hv
+
+Ejecute con Bash y Docker, indicando la carpeta generada por el backup:
+
+```bash
+# Copia generada por backup-auth.sh
+bash postgres/script/restore-auth.sh /ruta/a/enterprise_auth_fecha
+
+# Copia generada por backup-hv.sh
+bash postgres/script/restore-hv.sh /ruta/a/enterprise_hv_fecha
+```
+
+Se usan por defecto el contenedor `app-postgres`, la base `enterprise` y el usuario
+`postgres`. Se pueden cambiar con `CONTAINER`, `DB_NAME`, `DB_USER`, `DB_HOST`
+y `DB_PORT`, igual que en el backup; host y puerto se interpretan dentro del
+contenedor. La clave se solicita si `PGPASSWORD` no esta definida.
+
+La base de destino debe existir y no contener el esquema restaurado. Antes de
+ejecutar, prepare los roles, extensiones y dependencias de otros esquemas que
+requiera la copia. Estructura y datos se cargan en una sola transaccion: ante
+un error se revierten los cambios. No se eliminan esquemas existentes. El
+nombre del esquema es el incluido en la copia, no se puede cambiar al restaurar.
+Restaure solo archivos confiables y protejalos: pueden contener credenciales
+y datos personales. No agregue las copias al repositorio.
+
 Para ejecutar sin Docker, definir las variables del `.env.example` de este
 servicio en el entorno (usar `localhost` como host de enterprise). Redis,
 Kafka y el PostgreSQL de telemetria deben estar disponibles para iniciar `app.ts`.
@@ -127,7 +152,7 @@ documento en Informacion Personal y lo conserva en la sesion al guardar.
 Para probar con `pgdata` atendiendo enterprise en 5432:
 
 ```powershell
-docker compose -f docker-compose.yml -f compose/hv-test.yml up -d --build test-fastify-service microfrontend
+docker compose -f docker-compose.yml -f compose/hv-test.yml up -d --build app-fastify-service microfrontend
 docker compose -f docker-compose.yml -f compose/hv-test.yml up -d --no-deps traefik
 node scripts/validate-hv-flow.mjs
 ```

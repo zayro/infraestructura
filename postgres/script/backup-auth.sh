@@ -5,7 +5,7 @@ set -euo pipefail
 # PGPASSWORD se solicita si no esta definida; no se guarda en este archivo.
 # Opcional: CONTAINER=pgdata DB_NAME=enterprise DB_USER=postgres ./backup-auth.sh
 # DB_HOST y DB_PORT se interpretan dentro del contenedor.
-CONTAINER="${CONTAINER:-pgdata}"
+CONTAINER="${CONTAINER:-app-postgres}"
 DB_HOST="${DB_HOST:-127.0.0.1}"
 DB_PORT="${DB_PORT:-5432}"
 DB_NAME="${DB_NAME:-enterprise}"
