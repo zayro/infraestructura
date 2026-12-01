@@ -1,0 +1,11 @@
+groups:
+  - name: availability
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Instancia sin respuesta: {{ $labels.instance }}'
+          description: 'Prometheus no puede obtener metricas de {{ $labels.instance }} (job {{ $labels.job }}) desde hace al menos 1 minuto. Revise el servicio, su endpoint /metrics y la conectividad.'

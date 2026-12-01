@@ -15,6 +15,7 @@ Traefik y cAdvisor -- /metrics --> Prometheus ---------------------/
 |---|---|---|
 | `otel-collector-config.yaml` | OpenTelemetry Collector | Receptores OTLP, proteccion de memoria, agrupamiento y exportacion de logs y trazas. |
 | `prometheus/prometheus.yml` | Prometheus | Frecuencia de scrape y objetivos internos de metricas. |
+| `prometheus/rules/availability.yml` | Prometheus | Alerta critica cuando un destino de metricas no responde durante un minuto. |
 | `loki/loki-config.yaml` | Loki | API de logs, almacenamiento local y esquema de indices. |
 | `tempo/tempo.yaml` | Tempo | Recepcion OTLP de trazas, API de consultas y almacenamiento local. |
 | `grafana/provisioning/datasources/datasources.yaml` | Grafana | Fuentes Prometheus, Loki y Tempo, con enlaces entre senales. |

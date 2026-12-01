@@ -1,0 +1,32 @@
+rule_files:
+  - ../rules/availability.yml
+
+evaluation_interval: 5s
+
+tests:
+  - name: Caida sostenida, corte breve y recuperacion
+    interval: 5s
+    input_series:
+      - series: 'up{job="test-fastapi-service",instance="test-fastapi-service:8083"}'
+        values: '0x12 1x12'
+      - series: 'up{job="app-fastify-service",instance="app-fastify-service:8084"}'
+        values: '0x5 1x19'
+      - series: 'up{job="traefik",instance="traefik:8082"}'
+        values: '1x25'
+    alert_rule_test:
+      - eval_time: 55s
+        alertname: InstanceDown
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: InstanceDown
+        exp_alerts:
+          - exp_labels:
+              job: test-fastapi-service
+              instance: test-fastapi-service:8083
+              severity: critical
+            exp_annotations:
+              summary: 'Instancia sin respuesta: test-fastapi-service:8083'
+              description: 'Prometheus no puede obtener metricas de test-fastapi-service:8083 (job test-fastapi-service) desde hace al menos 1 minuto. Revise el servicio, su endpoint /metrics y la conectividad.'
+      - eval_time: 1m5s
+        alertname: InstanceDown
+        exp_alerts: []
