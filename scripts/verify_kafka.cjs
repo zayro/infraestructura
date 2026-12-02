@@ -42,13 +42,13 @@ async function eventually(description, fn) {
 }
 async function main() {
   const headers = { Authorization: `Bearer ${jwt()}`, 'Content-Type': 'application/json' };
-  const published = await json(`${base}/api/test/events`, {
+  const published = await json(`${base}/api/fastapi/events`, {
     method: 'POST', headers, body: JSON.stringify({ name: `kafka-smoke-${Date.now()}` }),
   });
   assert(published.event_id, 'La API debe devolver event_id');
   console.log(`OK publicacion Kafka: ${published.event_id}`);
   await eventually('persistencia Fastify por event_id', async () => {
-    const event = await json(`${base}/api/node/events/${published.event_id}`, { headers });
+    const event = await json(`${base}/api/fastify/events/${published.event_id}`, { headers });
     assert(JSON.stringify(event).includes(published.event_id));
   });
   await eventually('metricas Kafka en Prometheus', async () => {

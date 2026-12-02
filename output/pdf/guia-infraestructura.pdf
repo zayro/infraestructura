@@ -1,220 +1,137 @@
 %PDF-1.4
-%âãÏÓ
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 6 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 5 0 obj
-<< /Length 1269 >>
-stream
-BT /F2 8.5 Tf 007C78 rg 1 0 0 1 50 744 Tm (INFRAESTRUCTURA) Tj ET
-BT /F2 31 Tf 102A43 rg 1 0 0 1 50 680 Tm (Una plataforma,) Tj ET
-BT /F2 31 Tf 102A43 rg 1 0 0 1 50 642 Tm (explicada para) Tj ET
-BT /F2 31 Tf 102A43 rg 1 0 0 1 50 604 Tm (dos audiencias.) Tj ET
-BT /F1 13 Tf 627D98 rg 1 0 0 1 50 560 Tm (Guia visual y minimalista del entorno de microservicios,) Tj ET
-BT /F1 13 Tf 627D98 rg 1 0 0 1 50 540 Tm (datos, mensajeria y observabilidad.) Tj ET
-D9F5EE rg 50 405 495 64 re f
-007C78 RG .5 w 50 469 m 545 469 l S
-BT /F2 18 Tf 102A43 rg 1 0 0 1 65 443 Tm (01) Tj ET
-BT /F1 9 Tf 243B53 rg 1 0 0 1 65 420 Tm (Vista sencilla) Tj ET
-BT /F2 18 Tf 102A43 rg 1 0 0 1 225 443 Tm (02) Tj ET
-BT /F1 9 Tf 243B53 rg 1 0 0 1 225 420 Tm (Vista tecnica) Tj ET
-BT /F2 18 Tf 102A43 rg 1 0 0 1 385 443 Tm (03) Tj ET
-BT /F1 9 Tf 243B53 rg 1 0 0 1 385 420 Tm (Operacion) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 50 370 Tm (Alcance: entorno autocontenido de desarrollo desplegado con Docker Compose.) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 50 357 Tm (No representa todavia una arquitectura de produccion.) Tj ET
-D9E2EC RG .5 w 50 48 m 545 48 l S
-BT /F1 8 Tf 627D98 rg 1 0 0 1 50 31 Tm (Guia de infraestructura - entorno de appstracion) Tj ET
-BT /F1 8 Tf 627D98 rg 1 0 0 1 535 31 Tm (1) Tj ET
-endstream
+<<
+/Contents 13 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 7 0 obj
-<< /Length 3218 >>
-stream
-BT /F2 8.5 Tf 007C78 rg 1 0 0 1 50 760 Tm (PARA USO GENERAL) Tj ET
-BT /F2 23 Tf 102A43 rg 1 0 0 1 50 710 Tm (La infraestructura en pocas palabras) Tj ET
-BT /F1 10.5 Tf 243B53 rg 1 0 0 1 50 680 Tm (Es el conjunto de piezas que permite que una aplicacion reciba solicitudes, guarde) Tj ET
-BT /F1 10.5 Tf 243B53 rg 1 0 0 1 50 665 Tm (informacion, procese tareas y muestre con claridad si todo esta funcionando.) Tj ET
-FFFFFF rg 50 500 235 108 re f
-D9E2EC RG .6 w 50 500 235 108 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 64 582 Tm (Una puerta de entrada) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 563 Tm (Traefik recibe todas las solicitudes.) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 550 Tm (Es la recepcion: dirige cada pedido) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 537 Tm (al servicio correcto y evita) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 524 Tm (sobrecargas.) Tj ET
-FFFFFF rg 310 500 235 108 re f
-D9E2EC RG .6 w 310 500 235 108 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 324 582 Tm (Dos servicios) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 563 Tm (La aplicacion se divide en dos) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 550 Tm (servicios de prueba. Asi se valida) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 537 Tm (que componentes distintos puedan) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 524 Tm (trabajar de forma coordinada.) Tj ET
-FFFFFF rg 50 365 235 108 re f
-D9E2EC RG .6 w 50 365 235 108 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 64 447 Tm (Memoria y datos) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 428 Tm (PostgreSQL conserva la informacion) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 415 Tm (importante. Redis acelera consultas) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 402 Tm (frecuentes para que la respuesta sea) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 64 389 Tm (mas rapida.) Tj ET
-FFFFFF rg 310 365 235 108 re f
-D9E2EC RG .6 w 310 365 235 108 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 324 447 Tm (Trabajo en segundo plano) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 428 Tm (RabbitMQ lleva mensajes entre) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 415 Tm (servicios. Esto permite continuar un) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 402 Tm (proceso sin obligar al usuario a) Tj ET
-BT /F1 9.2 Tf 243B53 rg 1 0 0 1 324 389 Tm (esperar.) Tj ET
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 320 Tm (Como viaja una solicitud) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 298 Tm (Persona o sistema -> puerta de entrada -> JWT y rol validados -> servicio adecuado -> datos) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 283 Tm (o mensaje -> respuesta. Mientras tanto, el entorno registra lo que ocurre para facilitar la) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 268 Tm (operacion.) Tj ET
-D9E2EC RG .5 w 50 260 m 545 260 l S
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 234 Tm (Que se gana) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 212 Tm (Orden: cada componente tiene una responsabilidad clara. Velocidad: la cache evita trabajo) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 197 Tm (repetido. Confianza: metricas, registros y trazas ayudan a detectar y explicar incidentes.) Tj ET
-D9E2EC RG .5 w 50 48 m 545 48 l S
-BT /F1 8 Tf 627D98 rg 1 0 0 1 50 31 Tm (Guia de infraestructura - entorno de appstracion) Tj ET
-BT /F1 8 Tf 627D98 rg 1 0 0 1 535 31 Tm (2) Tj ET
-endstream
+<<
+/Contents 14 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 8 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+<<
+/Contents 15 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 11 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 9 0 obj
-<< /Length 2948 >>
-stream
-BT /F2 8.5 Tf 007C78 rg 1 0 0 1 50 760 Tm (PARA PERSONAS TECNICAS) Tj ET
-BT /F2 23 Tf 102A43 rg 1 0 0 1 50 710 Tm (Arquitectura y flujos) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 680 Tm (Un unico proyecto Docker Compose organiza los componentes en la red interna) Tj ET
-BT /F1 10.2 Tf 243B53 rg 1 0 0 1 50 665 Tm (app-observability-net. Los microservicios no exponen puertos al host.) Tj ET
-D9F5EE rg 50 570 495 46 re f
-D9E2EC RG .6 w 50 570 495 46 re S
-BT /F2 11 Tf 243B53 rg 1 0 0 1 70 595 Tm (Cliente) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 70 581 Tm (HTTP :8000) Tj ET
-EAF2F8 rg 50 524 495 46 re f
-D9E2EC RG .6 w 50 524 495 46 re S
-BT /F2 11 Tf 243B53 rg 1 0 0 1 70 549 Tm (Traefik) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 70 535 Tm (routing, JWT/RBAC, rate limit, concurrencia, headers) Tj ET
-FFFFFF rg 50 478 495 46 re f
-D9E2EC RG .6 w 50 478 495 46 re S
-BT /F2 11 Tf 243B53 rg 1 0 0 1 70 503 Tm (FastAPI /api/test :8083     Fastify /api/node :8084) Tj ET
-F5F8FA rg 50 432 495 46 re f
-D9E2EC RG .6 w 50 432 495 46 re S
-BT /F2 11 Tf 243B53 rg 1 0 0 1 70 457 Tm (PostgreSQL datos persistentes   Redis cache-aside, TTL 30 s   RabbitMQ cola durable test.events) Tj ET
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 360 Tm (Reglas de exposicion) Tj ET
-BT /F1 9.7 Tf 243B53 rg 1 0 0 1 50 338 Tm (Solo Traefik publica la API en :8000. PostgreSQL, Redis y RabbitMQ publican sus puertos en) Tj ET
-BT /F1 9.7 Tf 243B53 rg 1 0 0 1 50 324 Tm (localhost para desarrollo; los servicios de aplicacion permanecen internos. Las rutas) Tj ET
-BT /F1 9.7 Tf 243B53 rg 1 0 0 1 50 310 Tm (protegidas usan JWT locales firmados con HMAC; no se despliega un proveedor de identidad.) Tj ET
-102A43 rg 50 245 495 24 re f
-BT /F2 8.3 Tf FFFFFF rg 1 0 0 1 60 253 Tm (Componente) Tj ET
-BT /F2 8.3 Tf FFFFFF rg 1 0 0 1 190 253 Tm (Responsabilidad) Tj ET
-BT /F2 8.3 Tf FFFFFF rg 1 0 0 1 345 253 Tm (Detalle clave) Tj ET
-FFFFFF rg 50 210 495 35 re f
-D9E2EC RG .6 w 50 210 495 35 re S
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 60 227 Tm (Traefik) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 190 227 Tm (Gateway HTTP) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 345 227 Tm (Rutas /api/test y /api/node; middleware de seguridad.) Tj ET
-F5F8FA rg 50 175 495 35 re f
-D9E2EC RG .6 w 50 175 495 35 re S
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 60 192 Tm (PostgreSQL + Redis) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 190 192 Tm (Persistencia y cache) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 345 192 Tm (Volumenes persistentes; patron cache-aside.) Tj ET
-FFFFFF rg 50 140 495 35 re f
-D9E2EC RG .6 w 50 140 495 35 re S
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 60 157 Tm (RabbitMQ) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 190 157 Tm (Mensajeria asincrona) Tj ET
-BT /F1 8.1 Tf 243B53 rg 1 0 0 1 345 157 Tm (FastAPI publica; Fastify consume y confirma manualmente.) Tj ET
-D9E2EC RG .5 w 50 48 m 545 48 l S
-BT /F1 8 Tf 627D98 rg 1 0 0 1 50 31 Tm (Guia de infraestructura - entorno de appstracion) Tj ET
-BT /F1 8 Tf 627D98 rg 1 0 0 1 535 31 Tm (3) Tj ET
-endstream
+<<
+/PageMode /UseNone /Pages 11 0 R /Type /Catalog
+>>
 endobj
 10 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261202161038-05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261202161038-05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
 endobj
 11 0 obj
-<< /Length 3440 >>
-stream
-BT /F2 8.5 Tf 007C78 rg 1 0 0 1 50 760 Tm (OPERACION) Tj ET
-BT /F2 23 Tf 102A43 rg 1 0 0 1 50 710 Tm (Observar, diagnosticar, actuar) Tj ET
-BT /F1 10.5 Tf 243B53 rg 1 0 0 1 50 680 Tm (La observabilidad permite pasar de una alerta general a la causa concreta sin adivinar.) Tj ET
-D9F5EE rg 50 520 165 110 re f
-D9E2EC RG .6 w 50 520 165 110 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 62 596 Tm (Metricas) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 62 580 Tm (Prometheus) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 62 559 Tm (Cuanto trafico, error) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 62 547 Tm (o latencia hay?) Tj ET
-D9F5EE rg 215 520 165 110 re f
-D9E2EC RG .6 w 215 520 165 110 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 227 596 Tm (Trazas) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 227 580 Tm (OpenTelemetry -> Tempo) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 227 559 Tm (En que paso se appro o) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 227 547 Tm (fallo la solicitud?) Tj ET
-D9F5EE rg 380 520 165 110 re f
-D9E2EC RG .6 w 380 520 165 110 re S
-BT /F2 12 Tf 102A43 rg 1 0 0 1 392 596 Tm (Logs) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 392 580 Tm (OpenTelemetry -> Loki) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 392 559 Tm (Que detalle explica el) Tj ET
-BT /F1 8.7 Tf 243B53 rg 1 0 0 1 392 547 Tm (evento?) Tj ET
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 478 Tm (Grafana: una vista unificada) Tj ET
-BT /F1 10 Tf 243B53 rg 1 0 0 1 50 456 Tm (Grafana conecta Prometheus, Loki y Tempo. El identificador trace_id une una respuesta, su) Tj ET
-BT /F1 10 Tf 243B53 rg 1 0 0 1 50 441 Tm (traza y sus logs: primero se detecta el problema en metricas, luego se ubica en la traza y) Tj ET
-BT /F1 10 Tf 243B53 rg 1 0 0 1 50 426 Tm (por ultimo se explica con registros.) Tj ET
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 378 Tm (Interfaces de desarrollo) Tj ET
-102A43 rg 50 340 495 23 re f
-BT /F2 8.2 Tf FFFFFF rg 1 0 0 1 60 348 Tm (API) Tj ET
-BT /F2 8.2 Tf FFFFFF rg 1 0 0 1 180 348 Tm (Grafana) Tj ET
-BT /F2 8.2 Tf FFFFFF rg 1 0 0 1 300 348 Tm (Prometheus) Tj ET
-BT /F2 8.2 Tf FFFFFF rg 1 0 0 1 420 348 Tm (Traefik) Tj ET
-FFFFFF rg 50 310 495 30 re f
-D9E2EC RG .6 w 50 310 495 30 re S
-BT /F1 8.2 Tf 243B53 rg 1 0 0 1 60 320 Tm (localhost:8000) Tj ET
-BT /F1 8.2 Tf 243B53 rg 1 0 0 1 180 320 Tm (localhost:3000) Tj ET
-BT /F1 8.2 Tf 243B53 rg 1 0 0 1 300 320 Tm (localhost:9090) Tj ET
-BT /F1 8.2 Tf 243B53 rg 1 0 0 1 420 320 Tm (localhost:8088/dashboard/) Tj ET
-BT /F2 13 Tf 243B53 rg 1 0 0 1 50 270 Tm (Limites actuales y siguiente paso) Tj ET
-F5F8FA rg 50 182 495 72 re f
-BT /F1 9.5 Tf 243B53 rg 1 0 0 1 65 232 Tm (Es un entorno de appstracion y desarrollo: Traefik valida JWT de prueba generados) Tj ET
-BT /F1 9.5 Tf 243B53 rg 1 0 0 1 65 218 Tm (localmente, el dashboard usa configuracion insegura, no hay TLS y los secretos) Tj ET
-BT /F1 9.5 Tf 243B53 rg 1 0 0 1 65 204 Tm (parten de valores de ejemplo. Para produccion, priorizar gestion de secretos, TLS,) Tj ET
-BT /F1 9.5 Tf 243B53 rg 1 0 0 1 65 190 Tm (integracion con un proveedor de identidad si se requiere, endurecimiento de) Tj ET
-BT /F1 9.5 Tf 243B53 rg 1 0 0 1 65 176 Tm (accesos, versionado inmutable de imagenes y alta disponibilidad.) Tj ET
-BT /F1 8.5 Tf 627D98 rg 1 0 0 1 50 150 Tm (Fuente: configuracion y documentacion del repositorio de infraestructura.) Tj ET
-D9E2EC RG .5 w 50 48 m 545 48 l S
-BT /F1 8 Tf 627D98 rg 1 0 0 1 50 31 Tm (Guia de infraestructura - entorno de appstracion) Tj ET
-BT /F1 8 Tf 627D98 rg 1 0 0 1 535 31 Tm (4) Tj ET
-endstream
+<<
+/Count 4 /Kids [ 4 0 R 5 0 R 7 0 R 8 0 R ] /Type /Pages
+>>
 endobj
 12 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 886
+>>
+stream
+Gatm8bAu)n'\rR9H9%;nTsq/9$]h*V;G\7$],.n&V-mMfC^9`^8t*k4&i/5nE4PnpZ+<`'F..Z3K&pds")hqe5%S+Ao`e)&M>A4\lf+caQ(k,WW@H.c"_,!)#4&UI8:3&p-q5U$RR7pd.n(b1-n,I(#G4&).<Z8&681gr!/RSL?kPjGb)?O%7anY0]LkD)$*nmh/dXC5)UpoNB8a64*W3-uekL3jRX'`*YMb-q`$(pF4-%c0D<&P'&*dr[0,!X1hSPA3b(j3-K@l+AVUu-?4!Gu7B_irh<2?pkJqD(7CpKk:HCP`S-S")g538`kis(GgAQBm:SZYcFJ#V%dDsPU>aTFS"JneV/5mc)SPR<(X=],^G\*oBOKt0Pd/---DJM.7dZ*UdmK\5%GE'M@f2n$+2D7"LL<c+43Qe&dBnTH,VcVIPWa7!.GVr0XJ(mrC]R*73"rROc&mI1e&++.ug5L$/@]#2DZ^569=n^]W_9J=fI3Sf!?9_R1/Dt.n@:&(.Ym8r3@f!`oHL+-"tO]+:Ld"7LY;$'XbIDGdmj\-tV&a;h8&"o"&;O=1i>2barL^omj7G<jk<66W:X9.9TjrGeDl-)*t"D!t^&h!M#F.j&bPpT0[<i4.R9U#THjI)$0=OD!G-bN`(f&se!n<AgdFnVar9IjSN;Laf>rr\nH21oh-dh/+4MQsq;7QefToB:WZQocW:$\mspN*q'7YjA!mr;D$G8=eT-i`PA8?4pQNFjtgbQ2?*p:E,M>P.1$`-2UJ5PT8p-X-9]k6f\1%:R>ALd"GhNK5^@_[;N9)L9=0fe(D2]gBKKC^q7s@EtN=X5DI8lHjY[IN,EZ'WaKN-Xg_C:$QF""5J+%O[r+F"@gqbQ,^CKX-&Q&_Tq*h~>endstream
+endobj
+13 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1681
+>>
+stream
+Gb!Skhf%7-&:X@\EK=FgZD)e`%g0*i/Pr6YPIfN?R6#]=,Z5d7GOAg&OKrFXM,t2iMKWssfJIkt])1pUG8qf_J;8?r!rT]](U#gf(`"X[.8+)h%9JJ@rJ["E<0b8A167>%=;>I_"h1[J/;6kU"W:rMSE)CM(!FcO8tgqi9j*u\Q5]NPgUS`GLPk1T#:q=QKVuW6.cOG</?A??.)E"`JK[:-E"]'"Wm\8+718_=]gSe*UfnW]lV&s:D\/KB.Ar0Rr^Z<9lO4-"eISmoK>fY8G%s+<=;dsUVW5eTS([aVgg'1I.>ieDH-S^_Zhml./D]D8/Y]=o(k2ZCbIldMY@8pY`t`R];_W]NH$]i>5J2X#=2/(t?="^6IbJqe-a$U:a$lEtj*=fr3O!c'r\/lMI2luA(W#u+50=oqkd3S_*B(DaBYPNa?BruqGfk<j,>!,X,f#QCR>1h5MM5:?gdR0WS7EeC.gsjWd-@c8/l]*>oGK79pB2M)<]US[H\HuU,=SOa(_UkG@!*]JFF?mW!nKN'!@-=*@G:s-7LQN/J$?IN6YKm9D=8-(hDL)nNNBAh/&CIR"'LD`lBSi0Wn-NY@Od\_7@$<4`()6GY9=Fo;ho"Ga'Rdr>o=FUbH,@!=0R95:K^ik$D(lF(kU;Eo8W=^s8=Il,^[a[XEn1YebQ-T\t4igbt#noXRTgRi\Y7])H@%*kJ8C7^n]VW,74>c#&,C`*3)`I2JAdM40:Ss/&16@;!/5[j&kYO)S%1+=<hoeb?>!+@**5\O;`d1L4n$["klL+51nZUV'1D%NV9?o^R9)OqZjRR"'^L0[YHnU<T$@H6Sr)0Ng@S^@:?J%Z'h):\PGi;GnbbWE;E#X1&LYp_W^iP3\3QK2_k@Ol=ie?IS<O1*6UO\[*kT!?mBFq9I+`7Bgp1,Kj%Y-Q.+<n8WDcD1Ns%iG_a;.%!2V=CK!l[21FkY\iE@]4C_r'-GD$,P$jU;j+dRC$,36:)i:eQ)VnK6m<`^+g<bVECO]'(R%e6)aTVpTmBgl3*$$/K9=;-WJf6BcGKTW=6OPD3U*"@/Tc(Z$**COKmJNf:?jWMq$O/]gmDJV/U;04U"mr;0d^iMfL9<h=^ET[qEOh>%m0tl]D%KlK(@T>!l^\MrkjMM1`\lXh0qjkrW^d0)g8QS3<[uJ>7]t/6)n*4=)QD\G/[?B71uBnVAT>`\U50mGhmagZ`sl\5-ljIoK_c*DrM=BhCa@kG&A=jgq6DtUZXOQc0cJLA%YO,>$Ls=b_YcP7Wtg4>Y]\G>KG[%o]@6B75OI#3(?^`9j1,CbD2'p)*c$2l_*H8<pLlbbfZ8=HY!(b:mP"dg4/3guV:V58M5K0nnt:L(qZ=41Q_liQ@!c!IJ'DoJkQX-m#<>(b,LLbX3`2IWhTCos$_Fs&"]08RQ/+]@BJ'0B$]PWiX[R.:%EuLP+WK[mq!13Bf(,..3s-X?af5G:$htDsn7;9QrDdkRa(;RBY>a"^5.1AsRc((;<!6u9Vrs&eDc10\^JBl]Hec[)i;T:HBfAL$_^.th#Q4m&Or?eg%j\8./u==j*C`Y30]6oaqgX:>hl+r>msW>UK-4"g6,R(3K:;G"kfCkL*t7V%F(G-D<\'$l1HoB]-"j#=Ha-).p>`A5kbi=Rp,+>hXm8N&J8Kl:$JO2.-BNAs%hFd,ZbHNF%?Rs~>endstream
+endobj
+14 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1867
+>>
+stream
+Gatm;gJ[&k&:Ml+oOE%[KI"aMjXJ*_>`+s2P21O%[M$O2P*'QmZX:HnfhQ?1+Uf*aU6&R,3UUd-*tc;=JbZu_$1NBR-PlmkL%tcU6O`+DE'BmV:/DS_1]`gd&WK.C.1KDe2]jE'_2jG)O<@5LLdI2t-j_V\&jjSL%0of8geKnd`$(p)l2XYBY^eDm/B&lo!/5-?irmTSD.j6=%1$MNVi7H+04F^^OW8BB;Cr:n[Pgi\2ho4)#ZYZ8Znq9QZF/YZeESu[5J[2fK,pO(UaX&qHuq&EHTcYEX;AntOZ3hI&k)r/Eq23+J6:tV(?7)oc6!-WTf`&1JjSJr>lZ%n"k0O*bm^c#Df5UQ2S4\=q:W7'B=$>)r,r.#$j[sqd?oW<8AnsW!M\uV3K5m&l6B#5cXCE,)d/*MHRi24c%EJ%.7@l*TJ45+.IrKET`ae`Kb8<dLbM/)a"SW%)up=n6CB,ns&.2lR;&UY?AYc7n3L^EKn2$c<n[o-B$$>9O$fTmA8Y9O<=91$6,CBn*2KTg;7n9+EY5C8VnB$iopli[M;QEAeuN:,C;4d[E/NRO>:=&pZs,%:W@]M-ia7`O<?k2>/ari0[B7ho8#7W0E>Uu$N`C:uI%iD^C#FGFW0H$P@UO2/.)d>L1Bp=ainXa6,`Yt8-tOj)JC:rK>It23gGTX_^YP?7%[I6.I;[B*4V4Fr%T;#!$HTYMmdkCa>HR4=6IU))kWKIX+lTm%Lq<3ag@V&"m`gcu6FpR.j43O1UYOCbl)4@T$N<RM`]Kq.5thbVBl:F_aR:c\1:jH]=rtMHJ*&+;mq69'@!F8rOJT%>+O_fUN"IP'r!;]oc\:&#pEF!i$i/`4\R0;[c`TGrk<=Um9M>D==7Tn<D9XTq4IZI<De\rf>PmB0L'Np#ea('4@cbGY$_Bm"j+o4&l_P3&f9^jKjkS\h8f0'qm46M#?i98D)j*e*(F.tn]f>.Tk2H[/o1K?Cr#-!Y]9Dp>lhsAci/fmPh\?3-@;@-[KW;L-hj4Y#LDQaOm%lsO]ZNsfE'r7RSS;UO:Ug5TRDG%<#GJ($_U6GbU\0HU*EjYu2?[Q(#`(EEmqQ_`8J+OANbu78g=m\s44@u8SZM:o/jC.;g?s;4Q3F`mX1/XLjYNmAK-(Jq%K74+/\UmZ(E0l2#$#_GaGda&3kP7T\ndWnK4_\DZHo!&jusf::O-&.T9K5q$>a5(NRW)hSajR>e,I7_'fSnC=`00N$@V2drh^caA`o(ohJu]'j@WrLFTOg4"IInqBkhOVSuBV+k1i:5\T3rP(=JF0hoM=%VOdVb.l&>a%A1A[c<=DLY5);\aAdj-9CA*G7R%3ACZ>S3/lXEDSg-3J@**3SK<I=bXuTZka@t/Z0'p[aYgN_>?b('Yi(G_6.>ASm]35U$BGXcR2FYlUE*qWk(JZ*d6@/iAKVs0.U:VR?MS_ZoVf\u"Le!C$E;q]Y"RrH;#MZM#FLn+%]'Ru$,_e9DSN'cE4dH6=Q-sGkk)[@X`h'</k>)$j*$IpfoQH<8@4SI]Q`<'lG9YEGUGu#d[j-;42(o:;=i$_RIo-Utq5%gr*JhTXOL3Ph@/'<(*"/Y\]luHWO56p[$?<g6%u5Ml/'pgUXYrPW=Ihc-o=PW!\8aA1XB7C#(R#Y%6/<dV5R]RT)h)]UpAVQA'Yi6uR<5W.07`adk`?5PejWLE--"[,'ImE.X^E9n?A_<rY`p"T\/3&%0Z^Fa=oKP&jM7lsRF.K_o^3P9%).(Io^^oS\d*k7*SI;(/hOI$/K7<b)IAX\7-G(XQ%bc^oZ_7r#lXNuC3?b$]3H?sjW!/TOh,ONA0VcB(jngmR/FHOVJ-us#MK,A5borEUZ:_,_0SBtG[^/-@p?m8~>endstream
+endobj
+15 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1846
+>>
+stream
+Gau0DbAQ)n']%):guUA[0I0*#]P*B2:6<8.?3>:JTV/,C'.+>@PEK/5l\eDMjK\%@.u>'s.:2QbhU`o&J--#gIoe5;DejUk8q<#-hLJEr_>4:pf8Hs=.oK[h^ks>"Gm^X;W@HlelNL5Vcb`!u(mdf@+XpPpUg-1nWDZEeH_25O[$VsC67>tp!O/@rM,:uea[MTu9?W:W"o'Z$(^Z'm&?-L"Pq$4u_XdA-1t2fNDS4!9qk<9[YMgq'm@C_H-?[pohWr<Dq[9L?_"nARmdH^2XPiC/enWP)_r>Je)s7ls4AT(AAHJlTEOOf@eDq^:o<c$QT7^Z'D>`acKS'3YJ.Udnjh(9-+()[.oBqYiLc8fnZ%pGG-?GFR':I!g##(';lc:lbN5:eT#^[K:T522ng?>Y]Tf3^GFO^oUhh-j>5<ffRLn$FM,0:L+8^*@`<"t8INL@eSLgEUsSJ)HMA9;Q);sP>_oW@?i3ZYT*5RphIDUA+r[V4(S"uJ.T.QmnDQ*Zar?:-C^FD]<_eXddF8'+YsV\s%9MGL-\O#a.hPmRE93@o+t;G_YYUuWse<=1k*k/i35jO6uHPJqUb\Uo!l-)=LVMmKHZ&_Z@_OjFFB<&qPPTMo:p48.N13lLV%kd6#g3Z$K?]lu(%T5b,Ar?/D9jbh5'7r@Yd\%@I0ld2f>_%qBI!De3!27B&;82?;F;[#sG*6Al'I43&JpXL6o=G#TbST<q#*K<EQY[]C%e8M<2:hMb=j^0dh?Okf`%XP<;VK+1Pn!s[gNUG1p7`/kenbhgbQ4G2d'QrQUXH"m&%C%<%K\0PC!s]e$1dl3$B,Ora.anq$o=Ldo_d3"F5cCs>9nRurG)`IX?itXKZ>^JN[gN4DDGdtr.U?ijm:?YRd\pq<_=t_9/"bk%n\^s;c.aYO5G?"P+jsg.-EWaBo=@?NUEaK!*_b$)%Q3a_bZL%.KKOaj6!hh@p[@T5Z(YpfJ/H8f[FZ@7ohk)7k9fg>#&?,od^?enC/S4$&\4>9PG4!cZEGdf'`Z++,Qk)R_e#<B`@?Y$Yob\[DSXb8qiRoM0_LB8L0;sT!rk1OgeHoK)!iYS*^_kokk,;"5R%*\_Zb_:Y.ST+2B5$G9oD3d<K2F&L(/7]SMo,85RZu/p/fTL\;cflC!:Hf9"<WeEup(52f5qS<Bt\P!Esg)Ra?BtfKJ$9eW7k*2mu5kd1liuoGWAUhDL;)>GdZ8=`I$mnC8nP&`'ZDQ!-@RWA@)DT0t4rh=U_qEn;Z"gjs]4if!PL%Q@rO=csS^hgET%K)ee?<m"<&*oS/AL*RA4/6)1bOL<]M0jbG8A<9#(fd,t!PCrC+8WlD:NN70mfnKF(i1/[BR@f#!gkIlqlmDe"]]=8AnY^WC.%\sMHp2],f?YM3[jmpO2cfL`,guHoU:Y&`Zg;#O8uepOEBI!Z9]gU\Y+>lFX!Q*3(m;]tfJ?'/3r1o&o566$*)pSt"\X+^Df@WSE&AS^B4jC_o[jN2o<5tq!bJfm5s%9HDJ@K[2G$e/Jk^O[8U)4_YQnM*E3Z;^7kce737meGKXZH6ahI?KT'dYX[0mOE[&#"L!1R+"k>[0"+h9>^@DX`W+:V@Z*Sn56II[[sTQ'u6dY$!Pkd9g+'&pH>S0,]Z^L5eRNkp)00<`?cGP+e[c7>')kKPsQ@>gg,YSu\!<s5l3@sd!+<%;P&+e<i?LiaN.s*Vc>#sFW-+g(K`2Al(rRM!ruK?)-A'["g_<J>u8cHumWXKEQ\gCCn\D+Ko-[$lA33M;jJ6Z#0QXI1-lpUDq'K$*7Qeg>dBino7?Il1%ZO0/ZR!btdG'^0OA@fmc6(JO;1M,(SS0;IigK#N4.#,]<~>endstream
 endobj
 xref
-0 13
+0 16
 0000000000 65535 f 
-0000000015 00000 n 
-0000000064 00000 n 
-0000000141 00000 n 
-0000000211 00000 n 
-0000000286 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000536 00000 n 
+0000000741 00000 n 
+0000000846 00000 n 
+0000001051 00000 n 
+0000001256 00000 n 
+0000001325 00000 n 
 0000001606 00000 n 
-0000001748 00000 n 
-0000005017 00000 n 
-0000005159 00000 n 
-0000008158 00000 n 
-0000008301 00000 n 
-0000011793 00000 n 
+0000001684 00000 n 
+0000002661 00000 n 
+0000004434 00000 n 
+0000006393 00000 n 
 trailer
-<< /Size 13 /Root 1 0 R >>
+<<
+/ID 
+[<aaad504e5c76f35fb275dc447f1da299><aaad504e5c76f35fb275dc447f1da299>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 10 0 R
+/Root 9 0 R
+/Size 16
+>>
 startxref
-11937
+8331
 %%EOF

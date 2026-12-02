@@ -37,24 +37,24 @@ postman-tokens:
 	python scripts/update_postman_tokens.py
 
 test-ok:
-	curl -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/node?delay_ms=150&fail=0"
+	curl -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/fastify?delay_ms=150&fail=0"
 
 test-fastapi:
-	curl -H "Authorization: Bearer $$($(TOKEN_ADMIN_CMD))" "http://localhost:8000/api/test?delay_ms=50&fail=0"
+	curl -H "Authorization: Bearer $$($(TOKEN_ADMIN_CMD))" "http://localhost:8000/api/fastapi?delay_ms=50&fail=0"
 
 test-fastify:
-	curl -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/node?delay_ms=50&fail=0"
+	curl -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/fastify?delay_ms=50&fail=0"
 
 test-public-fastapi:
-	curl -i "http://localhost:8000/api/test/public"
+	curl -i "http://localhost:8000/api/fastapi/public"
 
 test-public-fastify:
-	curl -i "http://localhost:8000/api/node/public"
+	curl -i "http://localhost:8000/api/fastify/public"
 
 test-public: test-public-fastapi test-public-fastify
 
 test-unauthorized:
-	curl -i "http://localhost:8000/api/node"
+	curl -i "http://localhost:8000/api/fastify"
 
 test-fail:
-	curl -i -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/node?delay_ms=100&fail=1"
+	curl -i -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/fastify?delay_ms=100&fail=1"

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "app-etapa1-infraestructura",
     "name": "App Etapa 1 - Infraestructura Microservicios",
-    "description": "Colección para validar la arquitectura de Microservicios, Traefik con dynamic-jwt-validation-middleware y Observabilidad.\n\nTodo el tráfico entra por Traefik ({{base_url}}), el cual valida el JWT en rutas protegidas e inyecta la identidad en cabeceras X-Auth-*, y permite el libre acceso sin token en rutas públicas (/api/test/public, /api/node/public).",
+    "description": "Colección para validar la arquitectura de Microservicios, Traefik con dynamic-jwt-validation-middleware y Observabilidad.\n\nTodo el tráfico entra por Traefik ({{base_url}}), el cual valida el JWT en rutas protegidas e inyecta la identidad en cabeceras X-Auth-*, y permite el libre acceso sin token en rutas públicas (/api/fastapi/public, /api/fastify/public).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -61,32 +61,7 @@
       "name": "1. Autenticación y RBAC (Traefik Dynamic JWT)",
       "item": [
         {
-          "name": "Ruta pública FastAPI (/api/test/public) → 200 sin token",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('Status 200 OK (sin token)', () => pm.response.to.have.status(200));",
-                  "const body = pm.response.json();",
-                  "pm.test('ok=true', () => pm.expect(body.ok).to.eql(true));",
-                  "pm.test('Mensaje publico', () => pm.expect(body.message).to.include('publico'));",
-                  "pm.test('Sin usuario en auth', () => pm.expect(body.auth.user).to.be.null);"
-                ]
-              }
-            }
-          ],|
-          "request": {
-            "auth": { "type": "noauth" },
-            "method": "GET",
-            "header": [],
-            "url": { "raw": "{{base_url}}/api/test/public", "host": ["{{base_url}}"], "path": ["api", "test", "public"] },
-            "description": "Demuestra acceso público sin token JWT a través del router app-fastapi-public de Traefik."
-          }
-        },
-        {
-          "name": "Ruta pública Fastify (/api/node/public) → 200 sin token",
+          "name": "Ruta pública FastAPI (/api/fastapi/public) → 200 sin token",
           "event": [
             {
               "listen": "test",
@@ -106,30 +81,55 @@
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node/public", "host": ["{{base_url}}"], "path": ["api", "node", "public"] },
+            "url": { "raw": "{{base_url}}/api/fastapi/public", "host": ["{{base_url}}"], "path": ["api", "fastapi", "public"] },
+            "description": "Demuestra acceso público sin token JWT a través del router app-fastapi-public de Traefik."
+          }
+        },
+        {
+          "name": "Ruta pública Fastify (/api/fastify/public) → 200 sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK (sin token)', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('ok=true', () => pm.expect(body.ok).to.eql(true));",
+                  "pm.test('Mensaje publico', () => pm.expect(body.message).to.include('publico'));",
+                  "pm.test('Sin usuario en auth', () => pm.expect(body.auth.user).to.be.null);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/fastify/public", "host": ["{{base_url}}"], "path": ["api", "fastify", "public"] },
             "description": "Demuestra acceso público sin token JWT a través del router app-fastify-public de Traefik."
           }
         },
         {
-          "name": "Ruta protegida FastAPI (/api/test) sin token → 401",
+          "name": "Ruta protegida FastAPI (/api/fastapi) sin token → 401",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('401 Unauthorized sin token', () => pm.response.to.have.status(401));"] } }],
           "request": {
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/test", "host": ["{{base_url}}"], "path": ["api", "test"] },
-            "description": "Verifica que la ruta protegida /api/test exija JWT y rechace llamadas sin token."
+            "url": { "raw": "{{base_url}}/api/fastapi", "host": ["{{base_url}}"], "path": ["api", "fastapi"] },
+            "description": "Verifica que la ruta protegida /api/fastapi exija JWT y rechace llamadas sin token."
           }
         },
         {
-          "name": "Ruta protegida Fastify (/api/node) sin token → 401",
+          "name": "Ruta protegida Fastify (/api/fastify) sin token → 401",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('401 Unauthorized sin token', () => pm.response.to.have.status(401));"] } }],
           "request": {
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node", "host": ["{{base_url}}"], "path": ["api", "node"] },
-            "description": "Verifica que la ruta protegida /api/node exija JWT y rechace llamadas sin token."
+            "url": { "raw": "{{base_url}}/api/fastify", "host": ["{{base_url}}"], "path": ["api", "fastify"] },
+            "description": "Verifica que la ruta protegida /api/fastify exija JWT y rechace llamadas sin token."
           }
         },
         {
@@ -139,7 +139,7 @@
             "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "token.invalido.123", "type": "string" }] },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node", "host": ["{{base_url}}"], "path": ["api", "node"] },
+            "url": { "raw": "{{base_url}}/api/fastify", "host": ["{{base_url}}"], "path": ["api", "fastify"] },
             "description": "Verifica que Traefik rechace tokens con firma criptográfica incorrecta."
           }
         },
@@ -165,7 +165,7 @@
             "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }] },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "node"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
+            "url": { "raw": "{{base_url}}/api/fastify?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "fastify"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
             "description": "Prueba autenticación con cuenta de servicio y verifica que Fastify reciba user, email y roles."
           }
         },
@@ -190,7 +190,7 @@
             "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{admin_token}}", "type": "string" }] },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "node"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
+            "url": { "raw": "{{base_url}}/api/fastify?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "fastify"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
             "description": "Prueba autenticación con token de administrador."
           }
         },
@@ -215,7 +215,7 @@
             "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{user_token}}", "type": "string" }] },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/test?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "test"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
+            "url": { "raw": "{{base_url}}/api/fastapi?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "fastapi"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] },
             "description": "Prueba autenticación con usuario estándar contra el servicio FastAPI."
           }
         }
@@ -225,7 +225,7 @@
       "name": "2. FastAPI - test-fastapi-service",
       "item": [
         {
-          "name": "Público - /api/test/public (Sin Token)",
+          "name": "Público - /api/fastapi/public (Sin Token)",
           "event": [
             {
               "listen": "test",
@@ -244,7 +244,7 @@
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/test/public", "host": ["{{base_url}}"], "path": ["api", "test", "public"] },
+            "url": { "raw": "{{base_url}}/api/fastapi/public", "host": ["{{base_url}}"], "path": ["api", "fastapi", "public"] },
             "description": "Endpoint público sin autenticación."
           }
         },
@@ -267,7 +267,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/test", "host": ["{{base_url}}"], "path": ["api", "test"] },
+            "url": { "raw": "{{base_url}}/api/fastapi", "host": ["{{base_url}}"], "path": ["api", "fastapi"] },
             "description": "Ping del servicio FastAPI vía Traefik con JWT."
           }
         },
@@ -290,14 +290,14 @@
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastapi-item-jwt\"}" },
-            "url": { "raw": "{{base_url}}/api/test/items", "host": ["{{base_url}}"], "path": ["api", "test", "items"] },
+            "url": { "raw": "{{base_url}}/api/fastapi/items", "host": ["{{base_url}}"], "path": ["api", "fastapi", "items"] },
             "description": "Crea un item en PostgreSQL e invalida Redis cache; registra created_by del usuario en el token."
           }
         },
         {
           "name": "Items - listar (Redis cache)",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/test/items", "host": ["{{base_url}}"], "path": ["api", "test", "items"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastapi/items", "host": ["{{base_url}}"], "path": ["api", "fastapi", "items"] } }
         },
         {
           "name": "Events - crear (publica en Kafka y registra published_by)",
@@ -319,19 +319,19 @@
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastapi-event-jwt\"}" },
-            "url": { "raw": "{{base_url}}/api/test/events", "host": ["{{base_url}}"], "path": ["api", "test", "events"] },
+            "url": { "raw": "{{base_url}}/api/fastapi/events", "host": ["{{base_url}}"], "path": ["api", "fastapi", "events"] },
             "description": "Guarda el evento en PostgreSQL y lo publica en Kafka (consumido por Fastify)."
           }
         },
         {
           "name": "Events - listar",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/test/events", "host": ["{{base_url}}"], "path": ["api", "test", "events"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastapi/events", "host": ["{{base_url}}"], "path": ["api", "fastapi", "events"] } }
         },
         {
           "name": "Events - obtener por id",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/test/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "test", "events", "{{fastapi_event_id}}"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastapi/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastapi", "events", "{{fastapi_event_id}}"] } }
         },
         {
           "name": "Events - actualizar",
@@ -340,13 +340,13 @@
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastapi-event-updated\"}" },
-            "url": { "raw": "{{base_url}}/api/test/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "test", "events", "{{fastapi_event_id}}"] }
+            "url": { "raw": "{{base_url}}/api/fastapi/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastapi", "events", "{{fastapi_event_id}}"] }
           }
         },
         {
           "name": "Events - eliminar",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 204', () => pm.response.to.have.status(204));"] } }],
-          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/api/test/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "test", "events", "{{fastapi_event_id}}"] } }
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/api/fastapi/events/{{fastapi_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastapi", "events", "{{fastapi_event_id}}"] } }
         }
       ]
     },
@@ -354,7 +354,7 @@
       "name": "3. Fastify - test-fastify-service",
       "item": [
         {
-          "name": "Público - /api/node/public (Sin Token)",
+          "name": "Público - /api/fastify/public (Sin Token)",
           "event": [
             {
               "listen": "test",
@@ -373,7 +373,7 @@
             "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node/public", "host": ["{{base_url}}"], "path": ["api", "node", "public"] },
+            "url": { "raw": "{{base_url}}/api/fastify/public", "host": ["{{base_url}}"], "path": ["api", "fastify", "public"] },
             "description": "Endpoint público sin autenticación."
           }
         },
@@ -396,7 +396,7 @@
           "request": {
             "method": "GET",
             "header": [],
-            "url": { "raw": "{{base_url}}/api/node?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "node"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] }
+            "url": { "raw": "{{base_url}}/api/fastify?delay_ms=0&fail=0", "host": ["{{base_url}}"], "path": ["api", "fastify"], "query": [{ "key": "delay_ms", "value": "0" }, { "key": "fail", "value": "0" }] }
           }
         },
         {
@@ -418,13 +418,13 @@
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastify-item-jwt\"}" },
-            "url": { "raw": "{{base_url}}/api/node/items", "host": ["{{base_url}}"], "path": ["api", "node", "items"] }
+            "url": { "raw": "{{base_url}}/api/fastify/items", "host": ["{{base_url}}"], "path": ["api", "fastify", "items"] }
           }
         },
         {
           "name": "Items - listar (Redis cache)",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/node/items", "host": ["{{base_url}}"], "path": ["api", "node", "items"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastify/items", "host": ["{{base_url}}"], "path": ["api", "fastify", "items"] } }
         },
         {
           "name": "Events - crear (registra published_by)",
@@ -446,18 +446,18 @@
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastify-event-jwt\"}" },
-            "url": { "raw": "{{base_url}}/api/node/events", "host": ["{{base_url}}"], "path": ["api", "node", "events"] }
+            "url": { "raw": "{{base_url}}/api/fastify/events", "host": ["{{base_url}}"], "path": ["api", "fastify", "events"] }
           }
         },
         {
           "name": "Events - listar (incluye consumidos de Kafka)",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/node/events", "host": ["{{base_url}}"], "path": ["api", "node", "events"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastify/events", "host": ["{{base_url}}"], "path": ["api", "fastify", "events"] } }
         },
         {
           "name": "Events - obtener por id",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/node/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "node", "events", "{{fastify_event_id}}"] } }
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{base_url}}/api/fastify/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastify", "events", "{{fastify_event_id}}"] } }
         },
         {
           "name": "Events - actualizar",
@@ -466,13 +466,13 @@
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": { "mode": "raw", "raw": "{\"name\": \"fastify-event-updated\"}" },
-            "url": { "raw": "{{base_url}}/api/node/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "node", "events", "{{fastify_event_id}}"] }
+            "url": { "raw": "{{base_url}}/api/fastify/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastify", "events", "{{fastify_event_id}}"] }
           }
         },
         {
           "name": "Events - eliminar",
           "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 204', () => pm.response.to.have.status(204));"] } }],
-          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/api/node/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "node", "events", "{{fastify_event_id}}"] } }
+          "request": { "method": "DELETE", "header": [], "url": { "raw": "{{base_url}}/api/fastify/events/{{fastify_event_id}}", "host": ["{{base_url}}"], "path": ["api", "fastify", "events", "{{fastify_event_id}}"] } }
         }
       ]
     },
@@ -500,9 +500,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/api/node?delay_ms=150&fail=0",
+              "raw": "{{base_url}}/api/fastify?delay_ms=150&fail=0",
               "host": ["{{base_url}}"],
-              "path": ["api", "node"],
+              "path": ["api", "fastify"],
               "query": [
                 { "key": "delay_ms", "value": "150", "description": "Latencia simulada (ms)" },
                 { "key": "fail", "value": "0", "description": "1 = fuerza error 500" }
@@ -529,9 +529,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/api/node?delay_ms=100&fail=1",
+              "raw": "{{base_url}}/api/fastify?delay_ms=100&fail=1",
               "host": ["{{base_url}}"],
-              "path": ["api", "node"],
+              "path": ["api", "fastify"],
               "query": [
                 { "key": "delay_ms", "value": "100" },
                 { "key": "fail", "value": "1" }
@@ -546,9 +546,9 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{base_url}}/api/node?delay_ms=1200&fail=0",
+              "raw": "{{base_url}}/api/fastify?delay_ms=1200&fail=0",
               "host": ["{{base_url}}"],
-              "path": ["api", "node"],
+              "path": ["api", "fastify"],
               "query": [
                 { "key": "delay_ms", "value": "1200" },
                 { "key": "fail", "value": "0" }

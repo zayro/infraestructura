@@ -59,17 +59,17 @@ Kafka y el PostgreSQL de telemetria deben estar disponibles para iniciar `app.ts
 
 | Metodo | Ruta                   | Autorizacion                                   |
 | ------ | ---------------------- | ---------------------------------------------- |
-| POST   | `/api/node/auth/login` | Publico; 10 intentos por minuto y direccion IP |
-| GET    | `/api/node/auth/me`    | `Authorization: Bearer <token>`                |
-| GET    | `/api/node/auth/menu`  | `Authorization: Bearer <token>`                |
+| POST   | `/api/fastify/auth/login` | Publico; 10 intentos por minuto y direccion IP |
+| GET    | `/api/fastify/auth/me`    | `Authorization: Bearer <token>`                |
+| GET    | `/api/fastify/auth/menu`  | `Authorization: Bearer <token>`                |
 
 ```bash
-curl -X POST http://localhost/api/node/auth/login \
+curl -X POST http://localhost/api/fastify/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"username":"TU_USUARIO","password":"TU_CLAVE"}'
 
-curl http://localhost/api/node/auth/me -H "Authorization: Bearer $TOKEN"
-curl http://localhost/api/node/auth/menu -H "Authorization: Bearer $TOKEN"
+curl http://localhost/api/fastify/auth/me -H "Authorization: Bearer $TOKEN"
+curl http://localhost/api/fastify/auth/menu -H "Authorization: Bearer $TOKEN"
 ```
 
 Login devuelve `token`, `access_token` (el mismo JWT), `token_type`, `expires_in`,
@@ -88,7 +88,7 @@ su propio limite adicional.
 
 La pantalla principal usa este login para ambos modulos y conserva la redireccion
 y las claves de almacenamiento `conf_hv` y `conf`. Guarda tambien `conf` con el
-menu y los permisos. Por defecto llama `/api/node/auth` en el mismo origen.
+menu y los permisos. Por defecto llama `/api/fastify/auth` en el mismo origen.
 En desarrollo, el proxy de autenticacion de Vite apunta a `http://localhost:8000`;
 se puede usar `VITE_AUTH_TARGET` para cambiar ese destino.
 `VITE_AUTH_API_URL` permite cambiar
@@ -137,9 +137,9 @@ en `output/login-flow-validation.json` de infraestructura.
 
 ### Flujo actual module-login → module-hv → Fastify
 
-HV utiliza `/api/node/records` en desarrollo y produccion, con el JWT recibido
+HV utiliza `/api/fastify/records` en desarrollo y produccion, con el JWT recibido
 del login en `conf_hv`. En desarrollo su proxy apunta al gateway de puerto 8000
-y conserva `/api/node`. El helper lee el token vigente en cada peticion y ante
+y conserva `/api/fastify`. El helper lee el token vigente en cada peticion y ante
 un 401 vuelve al login. Los endpoints de registros usan la conexion enterprise
 de `AUTH_DATABASE_URL`; el gateway exige JWT para leer y escribir.
 

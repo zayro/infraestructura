@@ -19,8 +19,8 @@ Cliente
   | HTTP :8000
   v
 Traefik (JWT/RBAC, rate limit, concurrencia, headers)
-  |-- /api/test --> test-fastapi-service :8083
-  |-- /api/node --> app-fastify-service :8084
+  |-- /api/fastapi --> test-fastapi-service :8083
+  |-- /api/fastify --> app-fastify-service :8084
   `-- /web/*    --> microfrontend :80
 
 FastAPI -- eventos Kafka --> Kafka --> Fastify --> PostgreSQL
@@ -168,7 +168,7 @@ Los middlewares de `traefik/dynamic/jwt-middlewares.yml` son:
 | `app-jwt-service@file` | Requiere `service` |
 | `app-jwt-user@file` | Requiere `user` o `admin` |
 
-Las rutas `/api/test/public` y `/api/node/public` no requieren token. El resto de las rutas de los servicios requiere un JWT Bearer.
+Las rutas `/api/fastapi/public` y `/api/fastify/public` no requieren token. El resto de las rutas de los servicios requiere un JWT Bearer.
 
 Genere tokens de desarrollo sin dependencias externas:
 
@@ -197,14 +197,14 @@ En PowerShell:
 
 ```powershell
 $token = python scripts/jwt_tool.py generate --sub app-service --roles service
-curl.exe -i -H "Authorization: Bearer $token" "http://localhost:8000/api/node?delay_ms=0&fail=0"
+curl.exe -i -H "Authorization: Bearer $token" "http://localhost:8000/api/fastify?delay_ms=0&fail=0"
 ```
 
 En shells POSIX:
 
 ```bash
 TOKEN=$(python scripts/jwt_tool.py generate --sub app-service --roles service)
-curl -i -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/node?delay_ms=0&fail=0"
+curl -i -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/fastify?delay_ms=0&fail=0"
 ```
 
 `JWT_SECRET` debe cambiarse en `.env` antes de compartir el entorno. El generador debe usar el mismo valor; exporte la variable de entorno antes de ejecutar la generación si modificó el secreto.
@@ -215,31 +215,31 @@ Primero cree un token (`TOKEN=$(make token)` o `$token = make token`).
 
 ```bash
 # Ruta protegida sin token: 401
-curl -i http://localhost:8000/api/node
+curl -i http://localhost:8000/api/fastify
 
 # Rutas publicas: 200 sin token
-curl http://localhost:8000/api/test/public
-curl http://localhost:8000/api/node/public
+curl http://localhost:8000/api/fastapi/public
+curl http://localhost:8000/api/fastify/public
 
 # Ruta protegida correcta: 200
-curl -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/node?delay_ms=150&fail=0"
+curl -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/fastify?delay_ms=150&fail=0"
 
 # Error controlado: 500
-curl -i -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/node?delay_ms=100&fail=1"
+curl -i -H "Authorization: Bearer $TOKEN" "http://localhost:8000/api/fastify?delay_ms=100&fail=1"
 ```
 
 ### Datos y cache
 
 ```bash
-curl -X POST http://localhost:8000/api/test/items \
+curl -X POST http://localhost:8000/api/fastapi/items \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"name":"app"}'
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/test/items
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/fastapi/items
 
-curl -X POST http://localhost:8000/api/node/items \
+curl -X POST http://localhost:8000/api/fastify/items \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"name":"app"}'
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/node/items
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/fastify/items
 ```
 
 El primer `GET` devuelve `source: "db"`; las consultas posteriores durante 30 segundos devuelven `source: "cache"`. El `POST` invalida la cache. Los datos persisten en `postgres-data` y Redis usa AOF.
@@ -247,10 +247,10 @@ El primer `GET` devuelve `source: "db"`; las consultas posteriores durante 30 se
 ### Eventos asincronos
 
 ```bash
-curl -i -X POST http://localhost:8000/api/test/events \
+curl -i -X POST http://localhost:8000/api/fastapi/events \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   -d '{"name":"app-event"}'
-curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/node/events
+curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/fastify/events
 ```
 
 FastAPI espera la confirmacion de Kafka al publicar en el topic `KAFKA_TOPIC`. Fastify confirma el offset despues de guardar de forma idempotente en `node_events`; ante fallos de persistencia, el consumidor reintenta desde el ultimo offset confirmado. Los mensajes invalidos se conservan en `KAFKA_DLQ_TOPIC`.
@@ -261,7 +261,7 @@ Los limites por defecto son 10 solicitudes/s por IP, rafaga de 20 y 50 solicitud
 
 ```powershell
 1..80 | ForEach-Object -Parallel {
-  (Invoke-WebRequest "http://localhost:8000/api/node?delay_ms=0" -SkipHttpErrorCheck).StatusCode
+  (Invoke-WebRequest "http://localhost:8000/api/fastify?delay_ms=0" -SkipHttpErrorCheck).StatusCode
 } -ThrottleLimit 40 | Group-Object
 ```
 

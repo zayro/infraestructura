@@ -75,12 +75,12 @@
     <div class="flow">
       <div><b>Cliente</b><br><small>HTTP :8000</small></div>
       <div><b>Traefik</b><br><small>routing, JWT/RBAC, rate limit, concurrencia y headers</small></div>
-      <div><b>FastAPI</b> <small>/api/test :8083</small>&nbsp;&nbsp;&nbsp;&nbsp;<b>Fastify</b> <small>/api/node :8084</small></div>
+      <div><b>FastAPI</b> <small>/api/fastapi :8083</small>&nbsp;&nbsp;&nbsp;&nbsp;<b>Fastify</b> <small>/api/fastify :8084</small></div>
       <div><b>PostgreSQL</b> <small>datos persistentes</small> &nbsp; <b>Redis</b> <small>cache-aside, TTL 30 s</small> &nbsp; <b>RabbitMQ</b> <small>cola durable test.events</small></div>
     </div>
     <h3>Reglas de exposición</h3>
     <p>Solo Traefik publica la API en <span class="mono">:8000</span>. PostgreSQL, Redis y RabbitMQ publican sus puertos en localhost para desarrollo; los servicios de aplicación permanecen internos. Las rutas protegidas usan JWT locales firmados con HMAC.</p>
-    <table><tr><th>Componente</th><th>Responsabilidad</th><th>Detalle clave</th></tr><tr><td>Traefik</td><td>Gateway HTTP</td><td>Rutas /api/test y /api/node; JWT/RBAC y middlewares de seguridad.</td></tr><tr><td>PostgreSQL + Redis</td><td>Persistencia y cache</td><td>Volúmenes persistentes; patrón cache-aside.</td></tr><tr><td>RabbitMQ</td><td>Mensajería asíncrona</td><td>FastAPI publica; Fastify consume y confirma manualmente.</td></tr></table>
+    <table><tr><th>Componente</th><th>Responsabilidad</th><th>Detalle clave</th></tr><tr><td>Traefik</td><td>Gateway HTTP</td><td>Rutas /api/fastapi y /api/fastify; JWT/RBAC y middlewares de seguridad.</td></tr><tr><td>PostgreSQL + Redis</td><td>Persistencia y cache</td><td>Volúmenes persistentes; patrón cache-aside.</td></tr><tr><td>RabbitMQ</td><td>Mensajería asíncrona</td><td>FastAPI publica; Fastify consume y confirma manualmente.</td></tr></table>
   </section>
 
   <section class="page">

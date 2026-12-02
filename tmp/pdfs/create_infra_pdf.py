@@ -82,12 +82,12 @@ story += [P('PARA PERSONAS TECNICAS', kicker), P('Arquitectura y flujos', h1), P
 diagram = Table([
  [P('<b>Cliente</b><br/><font size="8">HTTP :8000</font>', cardbody)],
  [P('<b>Traefik</b><br/><font size="8">routing, JWT/RBAC, rate limit, concurrencia, headers</font>', cardbody)],
- [P('<b>FastAPI</b> <font size="8">/api/test :8083</font> &nbsp;&nbsp;&nbsp; <b>Fastify</b> <font size="8">/api/node :8084</font>', cardbody)],
+ [P('<b>FastAPI</b> <font size="8">/api/fastapi :8083</font> &nbsp;&nbsp;&nbsp; <b>Fastify</b> <font size="8">/api/fastify :8084</font>', cardbody)],
  [P('<b>PostgreSQL</b> <font size="8">datos persistentes</font> &nbsp;&nbsp; <b>Redis</b> <font size="8">cache-aside, TTL 30 s</font> &nbsp;&nbsp; <b>RabbitMQ</b> <font size="8">cola durable test.events</font>', cardbody)],
 ], colWidths=[168*mm], style=[('BACKGROUND',(0,0),(-1,0),MINT),('BACKGROUND',(0,1),(-1,1),HexColor('#EAF2F8')),('BACKGROUND',(0,2),(-1,2),WHITE),('BACKGROUND',(0,3),(-1,3),PALE),('BOX',(0,0),(-1,-1),.7,LINE),('INNERGRID',(0,0),(-1,-1),.6,LINE),('ALIGN',(0,0),(-1,-1),'CENTER'),('VALIGN',(0,0),(-1,-1),'MIDDLE'),('TOPPADDING',(0,0),(-1,-1),9),('BOTTOMPADDING',(0,0),(-1,-1),9)])
 story += [diagram, Spacer(1,8*mm), P('Reglas de exposicion', h2), P('Solo Traefik publica la API en <font name="Courier">:8000</font>. PostgreSQL, Redis y RabbitMQ publican sus puertos en localhost para desarrollo; los servicios de aplicacion permanecen internos. Las rutas protegidas usan JWT firmados con un secreto HMAC local; no se despliega un proveedor de identidad. El gateway aplica 10 solicitudes/s por IP, rafaga de 20 y hasta 50 solicitudes simultaneas por defecto.', body)]
 data = [[P('Componente',tablehead), P('Responsabilidad',tablehead), P('Detalle clave',tablehead)],
- [P('Traefik',tablecell),P('Gateway HTTP',tablecell),P('Rutas /api/test y /api/node; middleware de seguridad.',tablecell)],
+ [P('Traefik',tablecell),P('Gateway HTTP',tablecell),P('Rutas /api/fastapi y /api/fastify; middleware de seguridad.',tablecell)],
  [P('PostgreSQL + Redis',tablecell),P('Persistencia y cache',tablecell),P('Volumenes persistentes; patron cache-aside.',tablecell)],
  [P('RabbitMQ',tablecell),P('Mensajeria asincrona',tablecell),P('FastAPI publica; Fastify consume y confirma manualmente.',tablecell)]]
 story += [Table(data, colWidths=[35*mm,51*mm,82*mm], style=[('BACKGROUND',(0,0),(-1,0),NAVY),('GRID',(0,0),(-1,-1),.45,LINE),('VALIGN',(0,0),(-1,-1),'TOP'),('BACKGROUND',(0,1),(-1,-1),WHITE),('ROWBACKGROUNDS',(0,1),(-1,-1),[WHITE,PALE]),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)])]

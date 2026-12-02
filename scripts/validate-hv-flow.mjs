@@ -69,15 +69,15 @@ try {
   } finally { client.release(); }
 
   const credentials = { username: identificacion, password };
-  const invalidLogin = await request('/api/node/auth/login', { method: 'POST', payload: { ...credentials, password: 'invalid' }, authenticated: false });
+  const invalidLogin = await request('/api/fastify/auth/login', { method: 'POST', payload: { ...credentials, password: 'invalid' }, authenticated: false });
   assert.equal(invalidLogin.status, 401);
-  const login = await request('/api/node/auth/login', { method: 'POST', payload: credentials, authenticated: false });
+  const login = await request('/api/fastify/auth/login', { method: 'POST', payload: credentials, authenticated: false });
   assert.equal(login.status, 200);
   const session = JSON.parse(login.body);
   token = session.token;
   assert.ok(token);
   check('Login HTTP real: clave incorrecta 401 y clave correcta 200 con JWT');
-  for (const path of ['/api/node/auth/me', '/api/node/auth/menu']) {
+  for (const path of ['/api/fastify/auth/me', '/api/fastify/auth/menu']) {
     assert.equal((await request(path)).status, 200);
     assert.equal((await request(path, { bearer: 'invalid' })).status, 401);
   }
@@ -103,8 +103,8 @@ try {
   }
   check('Helper real del login transfiere JWT e identidad a HV (almacenamiento y navegacion simulados)');
 
-  const recordPath = `/api/node/records/buscar/${identificacion}`;
-  const savePath = '/api/node/records/save';
+  const recordPath = `/api/fastify/records/buscar/${identificacion}`;
+  const savePath = '/api/fastify/records/save';
   const informacion = {
     datos_personales: { numero_documento: identificacion, primer_nombre: 'Prueba', primer_apellido: 'Temporal', correo_electronico: `hv-e2e-${fixtureId}@example.invalid` },
     experiencia_laboral: [], estudios: [],

@@ -63,7 +63,7 @@ try {
 
   await registerAuthRoutes(app, { repository: new PostgresAuthRepository(pool), secret: env.JWT_SECRET, expiresIn: 3600 });
   const address = await app.listen({ host: '127.0.0.1', port: 0 });
-  const response = await fetch(`${address}/api/node/auth/login`, {
+  const response = await fetch(`${address}/api/fastify/auth/login`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }),
   });
   assert.equal(response.status, 200);
@@ -72,8 +72,8 @@ try {
   assert.equal(typeof token, 'string');
   record('Login HTTP con PostgreSQL real', 'PASS', 'Cuenta temporal sin permisos; POST /login devuelve 200 y JWT. Servidor de autenticacion aislado de Kafka/Redis.');
   for (const route of ['me', 'menu']) {
-    const valid = await fetch(`${address}/api/node/auth/${route}`, { headers: { Authorization: `Bearer ${token}` } });
-    const invalid = await fetch(`${address}/api/node/auth/${route}`, { headers: { Authorization: 'Bearer invalid' } });
+    const valid = await fetch(`${address}/api/fastify/auth/${route}`, { headers: { Authorization: `Bearer ${token}` } });
+    const invalid = await fetch(`${address}/api/fastify/auth/${route}`, { headers: { Authorization: 'Bearer invalid' } });
     assert.equal(valid.status, 200);
     assert.equal(invalid.status, 401);
     record(`HTTP /${route}`, 'PASS', 'JWT real aceptado (200); token invalido rechazado (401).');

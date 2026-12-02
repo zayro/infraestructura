@@ -40,11 +40,11 @@ try {
   });
   await consumer.run({ eachMessage: async ({ message }) => { messages.push(JSON.parse(message.value.toString())); } });
   await joined;
-  const invalid = await request('/api/node/auth/register', { ...payload, password: 'short' });
+  const invalid = await request('/api/fastify/auth/register', { ...payload, password: 'short' });
   assert.equal(invalid.status, 400);
   assert.equal(typeof invalid.data.error, 'string');
   check('HTTP 400 con mensaje para datos invalidos');
-  const registered = await request('/api/node/auth/register', payload);
+  const registered = await request('/api/fastify/auth/register', payload);
   assert.equal(registered.status, 201, JSON.stringify(registered.data));
   created = true;
   assert.equal(registered.data.ok, true);
@@ -55,11 +55,11 @@ try {
   ownedId = rows[0].id_users;
   assert.equal(await compare(payload.password, rows[0].password), true);
   check('Usuario persistido una sola vez con hash bcrypt');
-  const duplicate = await request('/api/node/auth/register', payload);
+  const duplicate = await request('/api/fastify/auth/register', payload);
   assert.equal(duplicate.status, 409);
   assert.equal(typeof duplicate.data.error, 'string');
   check('HTTP 409 con mensaje para usuario duplicado');
-  const login = await request('/api/node/auth/login', { username, password: payload.password });
+  const login = await request('/api/fastify/auth/login', { username, password: payload.password });
   assert.equal(login.status, 401);
   check('Cuenta nueva sin acceso hasta habilitacion administrativa');
   let event;
