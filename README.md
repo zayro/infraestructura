@@ -143,6 +143,34 @@ cuando el volumen de datos esta vacio; cambiar el `.env` no modifica los
 usuarios ni contrasenas de una base existente. Con Make tambien puede usar
 `make up` y `make ps`.
 
+### Reconstruccion individual
+
+Con el stack y las dependencias del servicio ya iniciados, use el target
+correspondiente para reconstruir y recrear solo ese servicio:
+
+```bash
+make rebuild-app-fastapi-service
+make rebuild-app-fastify-service
+make rebuild-microfrontend
+make rebuild-otel-collector
+make rebuild-prometheus
+make rebuild-loki
+make rebuild-tempo
+make rebuild-grafana
+```
+
+Tambien hay targets para `rebuild-traefik`, `rebuild-cadvisor`,
+`rebuild-kafka-exporter`, `rebuild-postgres`, `rebuild-redis`, `rebuild-kafka`,
+`rebuild-kafka-init` y `rebuild-kafka-ui`. Estos servicios usan imagenes
+preconstruidas: el target recrea su contenedor, pero no recompila ni actualiza
+la imagen. `kafka-init` es una tarea de inicializacion que termina al completar.
+
+Los targets usan `--no-deps`: no arrancan ni comprueban las dependencias, que
+deben estar disponibles y saludables antes de ejecutarlos. La recreacion
+interrumpe brevemente el servicio elegido, pero no elimina volumenes ni recrea
+otros contenedores. Compruebe el resultado con `make ps` o
+`docker compose ps <servicio>`.
+
 FastAPI puede iniciar sin una clave Gemini valida. La consulta de protocolos
 sin generar respuesta (`generate_answer: false`) sigue disponible; generar
 respuestas con Gemini y procesar imagenes o PDF escaneados requiere una clave

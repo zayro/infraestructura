@@ -1,7 +1,15 @@
-.PHONY: up down reset ps logs traefik-logs token token-admin token-user postman-tokens test-ok test-unauthorized test-fail
+REBUILD_SERVICES = app-fastapi-service app-fastify-service microfrontend traefik \
+	otel-collector prometheus loki tempo grafana cadvisor kafka-exporter \
+	postgres redis kafka kafka-init kafka-ui
+REBUILD_TARGETS = $(addprefix rebuild-,$(REBUILD_SERVICES))
+
+.PHONY: up down reset ps logs traefik-logs token token-admin token-user postman-tokens test-ok test-unauthorized test-fail $(REBUILD_TARGETS)
 
 up:
 	docker compose up -d --build
+
+$(REBUILD_TARGETS): rebuild-%:
+	docker compose up -d --no-deps --build --force-recreate $*
 
 down:
 	docker compose down
