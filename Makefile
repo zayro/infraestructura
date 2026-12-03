@@ -13,7 +13,7 @@ ps:
 	docker compose ps
 
 logs:
-	docker compose logs -f traefik test-fastapi-service app-fastify-service otel-collector
+	docker compose logs -f traefik app-fastapi-service app-fastify-service otel-collector
 
 traefik-logs:
 	docker compose logs -f traefik
@@ -39,7 +39,7 @@ postman-tokens:
 test-ok:
 	curl -H "Authorization: Bearer $$($(TOKEN_CMD))" "http://localhost:8000/api/fastify?delay_ms=150&fail=0"
 
-test-fastapi:
+app-fastapi:
 	curl -H "Authorization: Bearer $$($(TOKEN_ADMIN_CMD))" "http://localhost:8000/api/fastapi?delay_ms=50&fail=0"
 
 test-fastify:

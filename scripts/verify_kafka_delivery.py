@@ -1,7 +1,7 @@
 """Prueba real de duplicados y DLQ. Ejecutar dentro del contenedor FastAPI.
 
-docker compose cp scripts/verify_kafka_delivery.py test-fastapi-service:/tmp/verify_kafka_delivery.py
-docker compose exec -T test-fastapi-service python /tmp/verify_kafka_delivery.py
+docker compose cp scripts/verify_kafka_delivery.py app-fastapi-service:/tmp/verify_kafka_delivery.py
+docker compose exec -T app-fastapi-service python /tmp/verify_kafka_delivery.py
 """
 import asyncio
 import json

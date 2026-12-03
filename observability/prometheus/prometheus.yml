@@ -15,10 +15,10 @@ scrape_configs:
     static_configs:
       - targets: ["traefik:8082"]
 
-  - job_name: test-fastapi-service
+  - job_name: app-fastapi-service
     metrics_path: /metrics
     static_configs:
-      - targets: ["test-fastapi-service:8083"]
+      - targets: ["app-fastapi-service:8083"]
 
   - job_name: app-fastify-service
     metrics_path: /metrics

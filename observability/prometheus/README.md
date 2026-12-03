@@ -8,7 +8,7 @@
 |---|---|---|
 | `kafka` | `kafka-exporter:9308/metrics` | Brokers, topics, particiones y retraso de consumidores. |
 | `traefik` | `traefik:8082/metrics` | Trafico de entrada, estados HTTP y latencia del proxy. |
-| `test-fastapi-service` | `test-fastapi-service:8083/metrics` | Metricas de la aplicacion FastAPI. |
+| `app-fastapi-service` | `app-fastapi-service:8083/metrics` | Metricas de la aplicacion FastAPI. |
 | `app-fastify-service` | `app-fastify-service:8084/metrics` | Metricas de la aplicacion Fastify. |
 | `cadvisor` | `cadvisor:8080/metrics` | CPU, memoria y uso de los contenedores Docker. |
 
