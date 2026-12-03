@@ -121,7 +121,7 @@ redireccion se prueba con el helper real y un navegador simulado.
   alinea la clave solo en memoria. Al reproducir el registro de sus rutas de
   records, una consulta sin token devuelve 200: el hook de autenticacion no queda
   aplicado por las opciones de `register`.
-- Backend firma candidato `D:/GitHub/Backend-GenteUtil-Firma/BackEnd-GenteUtil`:
+- Backend firma candidato:
   clave diferente y llamada antigua a `JWT::decode` incompatible con la libreria
   instalada. El middleware devuelve 400 incluso con la clave alineada. La
   llamada con `new Key(secret, 'HS256')` si acepta el JWT en una prueba aislada.
