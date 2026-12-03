@@ -21,10 +21,10 @@ el mismo `JWT_SECRET`. `DATABASE_URL` sigue correspondiendo a los datos de
 telemetria; `AUTH_DATABASE_URL` permite usar enterprise por separado. Si no se
 define esta ultima variable, se usa `DATABASE_URL`. Nunca publicar el `.env`.
 
-El contenedor `pgdata` ya ocupa el puerto 5432 del host. Antes de levantar toda
-la plataforma, ajustar el puerto publicado del servicio postgres de plataforma
-si ambos deben ejecutarse simultaneamente. No hace falta restaurar el backup
-si se apunta a la base enterprise existente.
+Si el contenedor `pgdata` publica `enterprise` en el puerto 5432 del host,
+configure `POSTGRES_HOST_PORT=5433` en el `.env` de infraestructura para
+ejecutar ambos PostgreSQL simultaneamente con `make up`. No hace falta
+restaurar el backup si se apunta a la base enterprise existente.
 
 ## Restaurar una copia de auth o hv
 

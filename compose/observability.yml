@@ -40,7 +40,7 @@ services:
     depends_on:
       traefik:
         condition: service_healthy
-      test-fastapi-service:
+      app-fastapi-service:
         condition: service_healthy
       app-fastify-service:
         condition: service_healthy

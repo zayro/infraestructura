@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "2. FastAPI - test-fastapi-service",
+      "name": "2. FastAPI - app-fastapi-service",
       "item": [
         {
           "name": "Público - /api/fastapi/public (Sin Token)",

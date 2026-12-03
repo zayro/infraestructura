@@ -40,7 +40,7 @@ services:
     depends_on:
       otel-collector:
         condition: service_started
-      test-fastapi-service:
+      app-fastapi-service:
         condition: service_healthy
       app-fastify-service:
         condition: service_healthy

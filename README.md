@@ -19,7 +19,7 @@ Cliente
   | HTTP :8000
   v
 Traefik (JWT/RBAC, rate limit, concurrencia, headers)
-  |-- /api/fastapi --> test-fastapi-service :8083
+  |-- /api/fastapi --> app-fastapi-service :8083
   |-- /api/fastify --> app-fastify-service :8084
   `-- /web/*    --> microfrontend :80
 
@@ -39,7 +39,7 @@ Todos los contenedores comparten la red Docker `app-observability-net`. Los micr
 | Componente | Responsabilidad | Exposicion |
 |---|---|---|
 | `traefik` | Gateway HTTP, enrutado, JWT/RBAC, rate limit y headers | `:8000`, dashboard `:8088` |
-| `test-fastapi-service` | API Python/FastAPI y publicador Kafka | Interna, `:8083` |
+| `app-fastapi-service` | API Python/FastAPI y publicador Kafka | Interna, `:8083` |
 | `app-fastify-service` | API Node/Fastify y consumidor Kafka | Interna, `:8084` |
 | `microfrontend` | Aplicaciones web de login, HV y firma | Interna, `:80` |
 | `postgres` | Persistencia de items y eventos | `127.0.0.1:5432` |
@@ -97,8 +97,8 @@ Validacion reproducible (Node.js en el host para el primer comando):
 
 ```powershell
 node scripts/verify_kafka.cjs
-docker compose cp scripts/verify_kafka_delivery.py test-fastapi-service:/tmp/verify_kafka_delivery.py
-docker compose exec -T test-fastapi-service python /tmp/verify_kafka_delivery.py
+docker compose cp scripts/verify_kafka_delivery.py app-fastapi-service:/tmp/verify_kafka_delivery.py
+docker compose exec -T app-fastapi-service python /tmp/verify_kafka_delivery.py
 ```
 
 La primera prueba comprueba HTTP, persistencia, metricas, logs, trazas y salud de Grafana;
@@ -152,7 +152,7 @@ procesamiento exitoso.
 Logs principales:
 
 ```bash
-docker compose logs -f traefik test-fastapi-service app-fastify-service otel-collector
+docker compose logs -f traefik app-fastapi-service app-fastify-service otel-collector
 ```
 
 ## Autenticacion y RBAC
