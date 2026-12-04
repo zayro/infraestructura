@@ -3,7 +3,14 @@ REBUILD_SERVICES = app-fastapi-service app-fastify-service microfrontend traefik
 	postgres redis kafka kafka-init kafka-ui
 REBUILD_TARGETS = $(addprefix rebuild-,$(REBUILD_SERVICES))
 
-.PHONY: up down reset ps logs traefik-logs token token-admin token-user postman-tokens test-ok test-unauthorized test-fail $(REBUILD_TARGETS)
+ifeq ($(OS),Windows_NT)
+ifneq ($(wildcard $(LOCALAPPDATA)/Programs/Git/bin/bash.exe),)
+BASH ?= $(LOCALAPPDATA)/Programs/Git/bin/bash.exe
+endif
+endif
+BASH ?= bash
+
+.PHONY: up down reset ps logs traefik-logs backup-auth token token-admin token-user postman-tokens test-ok test-unauthorized test-fail $(REBUILD_TARGETS)
 
 up:
 	docker compose up -d --build
@@ -25,6 +32,9 @@ logs:
 
 traefik-logs:
 	docker compose logs -f traefik
+
+backup-auth:
+	"$(BASH)" postgres/script/backup-auth.sh
 
 # Generacion ligera de tokens JWT para pruebas RBAC (zero dependencias externas)
 TOKEN_CMD = python scripts/jwt_tool.py generate --sub app-service --roles service

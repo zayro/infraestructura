@@ -385,6 +385,18 @@ no deben agregarse al repositorio.
 
 ### Generar los respaldos
 
+Para respaldar `auth` desde la raiz con Make y Bash disponibles:
+
+```bash
+make backup-auth
+```
+
+En Windows, Make usa Git Bash si esta instalado en
+`%LOCALAPPDATA%\Programs\Git\bin\bash.exe`; de lo contrario, busca `bash` en
+el PATH. Para otra ubicacion, indique `BASH` al ejecutar Make. Configure las
+variables de origen indicadas abajo antes de ejecutar el target; si no define
+`PGPASSWORD`, el script solicitara la contrasena.
+
 Con Docker y Git Bash disponibles, desde PowerShell en la raiz del proyecto:
 
 ```powershell
